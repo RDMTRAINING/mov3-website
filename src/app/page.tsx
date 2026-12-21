@@ -1,0 +1,23 @@
+import { Navbar } from "@/components/Navbar";
+import { HeroSection } from "@/components/HeroSection";
+import { HomeMetricsBand } from "@/components/HomeMetricsBand";
+import { CorePillarsSection } from "@/components/CorePillarsSection";
+import { HomeEcosystemPreview } from "@/components/HomeEcosystemPreview";
+import { HomeLatestUpdates } from "@/components/HomeLatestUpdates";
+import { Footer } from "@/components/Footer";
+
+export default function HomePage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-white text-slate-900">
+      <Navbar />
+      <main className="flex-1">
+        <HeroSection />
+        <HomeMetricsBand />
+        <CorePillarsSection />
+        <HomeEcosystemPreview />
+        <HomeLatestUpdates />
+      </main>
+      <Footer />
+    </div>
+  );
+}

@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #185CFF;
+  --color-brand-hover: #1045D1;
+  --color-navy: #0B1528;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+}
+
+/* Sfondo tecnico morbido senza griglie a quadretti */
+.bg-clinical-dots {
+  background-image: radial-gradient(
+    ellipse 85% 65% at 50% 0%,
+    rgba(24, 92, 255, 0.045),
+    transparent 70%
+  );
+}
+
+/* Sfumatura radiale morbida su sezioni Dark Navy (#0B1528) */
+.bg-navy-grid {
+  background-image:
+    radial-gradient(ellipse 65% 60% at 15% 15%, rgba(24, 92, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 55% at 85% 85%, rgba(56, 189, 248, 0.08), transparent 70%);
+}
