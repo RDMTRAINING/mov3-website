@@ -42,6 +42,19 @@ const RADAR_AXES = Array.from({ length: 5 }, (_, i) => {
   };
 });
 
+const ECO_W1_A =
+  "M 26 100 C 46 36, 66 164, 86 100 C 106 36, 126 164, 146 100 C 160 56, 168 124, 174 100";
+const ECO_W1_B =
+  "M 26 100 C 46 164, 66 36, 86 100 C 106 164, 126 36, 146 100 C 160 144, 168 76, 174 100";
+const ECO_W2_A =
+  "M 26 100 C 50 58, 72 142, 96 100 C 120 58, 144 142, 174 100";
+const ECO_W2_B =
+  "M 26 100 C 50 142, 72 58, 96 100 C 120 142, 144 58, 174 100";
+const ECO_W3_A =
+  "M 26 100 C 56 136, 82 64, 108 100 C 134 136, 154 78, 174 100";
+const ECO_W3_B =
+  "M 26 100 C 56 64, 82 136, 108 100 C 134 64, 154 122, 174 100";
+
 const RADAR_STATE_A = "M 100 46 L 150 83 L 133 144 L 65 139 L 54 81 Z";
 const RADAR_STATE_B = "M 100 56 L 140 88 L 122 134 L 74 144 L 50 86 Z";
 const RADAR_STATE_C = "M 100 42 L 154 79 L 129 147 L 69 132 L 57 88 Z";
@@ -205,65 +218,50 @@ export function PageHeaderOrb({
             strokeWidth={isSmall ? "2" : "1"}
           />
           <motion.path
-            d="M 36 100 C 52 64, 68 136, 84 100 C 100 64, 116 136, 132 100 C 146 74, 156 112, 164 100"
+            initial={{ d: ECO_W1_A }}
+            d={ECO_W1_A}
             fill="none"
             stroke="#38BDF8"
-            strokeWidth={isSmall ? "6" : "2.4"}
+            strokeWidth={isSmall ? "7" : "3"}
             strokeLinecap="round"
             animate={
               prefersReducedMotion
                 ? undefined
-                : {
-                    d: [
-                      "M 36 100 C 52 64, 68 136, 84 100 C 100 64, 116 136, 132 100 C 146 74, 156 112, 164 100",
-                      "M 36 100 C 52 134, 68 66, 84 100 C 100 132, 116 68, 132 100 C 146 122, 156 88, 164 100",
-                      "M 36 100 C 52 64, 68 136, 84 100 C 100 64, 116 136, 132 100 C 146 74, 156 112, 164 100",
-                    ],
-                  }
+                : { d: [ECO_W1_A, ECO_W1_B, ECO_W1_A] }
             }
-            transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.path
-            d="M 36 100 C 56 80, 74 120, 94 100 C 114 80, 132 120, 164 100"
+            initial={{ d: ECO_W2_A }}
+            d={ECO_W2_A}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={isSmall ? "4" : "1.6"}
-            strokeOpacity="0.85"
+            strokeWidth={isSmall ? "5" : "2.2"}
+            strokeOpacity="0.88"
             strokeLinecap="round"
             animate={
               prefersReducedMotion
                 ? undefined
-                : {
-                    d: [
-                      "M 36 100 C 56 80, 74 120, 94 100 C 114 80, 132 120, 164 100",
-                      "M 36 100 C 56 118, 74 82, 94 100 C 114 118, 132 82, 164 100",
-                      "M 36 100 C 56 80, 74 120, 94 100 C 114 80, 132 120, 164 100",
-                    ],
-                  }
+                : { d: [ECO_W2_A, ECO_W2_B, ECO_W2_A] }
             }
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
           />
           {!isSmall && (
             <motion.path
-              d="M 36 100 C 60 116, 82 84, 104 100 C 126 116, 144 92, 164 100"
+              initial={{ d: ECO_W3_A }}
+              d={ECO_W3_A}
               fill="none"
               stroke="#34D399"
-              strokeWidth="1.4"
-              strokeOpacity="0.8"
+              strokeWidth="1.8"
+              strokeOpacity="0.85"
               strokeLinecap="round"
               animate={
                 prefersReducedMotion
                   ? undefined
-                  : {
-                      d: [
-                        "M 36 100 C 60 116, 82 84, 104 100 C 126 116, 144 92, 164 100",
-                        "M 36 100 C 60 86, 82 114, 104 100 C 126 86, 144 108, 164 100",
-                        "M 36 100 C 60 116, 82 84, 104 100 C 126 116, 144 92, 164 100",
-                      ],
-                    }
+                  : { d: [ECO_W3_A, ECO_W3_B, ECO_W3_A] }
               }
               transition={{
-                duration: 4.1,
+                duration: 3.9,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
@@ -301,6 +299,7 @@ export function PageHeaderOrb({
             />
           ))}
           <motion.path
+            initial={{ d: RADAR_STATE_A }}
             d={RADAR_STATE_A}
             fill={isDarkDisc ? "#38BDF8" : "#185CFF"}
             fillOpacity={isSmall ? "0.35" : "0.24"}

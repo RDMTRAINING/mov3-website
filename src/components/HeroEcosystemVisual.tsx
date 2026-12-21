@@ -100,29 +100,29 @@ const RADAR_P1 = "M 150 82 L 214 130 L 194 206 L 106 202 L 90 128 Z";
 const RADAR_P2 = "M 150 96 L 202 134 L 180 194 L 116 210 L 82 134 Z";
 const RADAR_P3 = "M 150 76 L 220 124 L 188 212 L 110 194 L 94 138 Z";
 
-// Twin Gaussian / Force-Symmetry paths for `valutazione`
+// Twin High-Amplitude Gaussian / Force-Symmetry paths for `valutazione` (+40% vertical excursion)
 const VAL_BLUE_SHIFTED =
-  "M 42 206 C 72 206, 86 112, 134 112 C 182 112, 198 206, 258 206";
+  "M 34 222 C 66 222, 82 78, 130 78 C 178 78, 198 222, 266 222";
 const VAL_BLUE_BALANCED =
-  "M 42 206 C 84 206, 108 98, 150 98 C 192 98, 216 206, 258 206";
+  "M 34 222 C 78 222, 102 64, 150 64 C 198 64, 222 222, 266 222";
 const VAL_CYAN_SHIFTED =
-  "M 42 206 C 98 206, 118 112, 166 112 C 214 112, 228 206, 258 206";
+  "M 34 222 C 102 222, 122 78, 170 78 C 218 78, 234 222, 266 222";
 const VAL_CYAN_BALANCED =
-  "M 42 206 C 84 206, 108 98, 150 98 C 192 98, 216 206, 258 206";
+  "M 34 222 C 78 222, 102 64, 150 64 C 198 64, 222 222, 266 222";
 
-// Triaxial Inertial Waveforms for `monitoraggio`
+// High-Amplitude Triaxial Inertial Waveforms for `monitoraggio` (+45% vertical excursion)
 const MON_W1_A =
-  "M 28 150 C 56 92, 84 208, 112 150 C 140 92, 168 208, 196 150 C 224 92, 248 188, 272 150";
+  "M 24 150 C 54 62, 84 238, 114 150 C 144 62, 174 238, 204 150 C 230 74, 252 204, 276 150";
 const MON_W1_B =
-  "M 28 150 C 56 208, 84 92, 112 150 C 140 208, 168 92, 196 150 C 224 208, 248 112, 272 150";
+  "M 24 150 C 54 238, 84 62, 114 150 C 144 238, 174 62, 204 150 C 230 226, 252 96, 276 150";
 const MON_W2_A =
-  "M 28 150 C 62 116, 94 184, 128 150 C 162 116, 194 184, 228 150 C 250 128, 260 164, 272 150";
+  "M 24 150 C 60 94, 94 206, 130 150 C 166 94, 200 206, 236 150 C 254 116, 264 176, 276 150";
 const MON_W2_B =
-  "M 28 150 C 62 184, 94 116, 128 150 C 162 184, 194 116, 228 150 C 250 172, 260 136, 272 150";
+  "M 24 150 C 60 206, 94 94, 130 150 C 166 206, 200 94, 236 150 C 254 184, 264 124, 276 150";
 const MON_W3_A =
-  "M 28 150 C 70 174, 110 126, 150 150 C 190 174, 230 126, 272 150";
+  "M 24 150 C 68 192, 108 108, 150 150 C 192 192, 232 108, 276 150";
 const MON_W3_B =
-  "M 28 150 C 70 126, 110 174, 150 150 C 190 126, 230 174, 272 150";
+  "M 24 150 C 68 108, 108 192, 150 150 C 192 108, 232 192, 276 150";
 
 export function HeroEcosystemVisual() {
   const prefersReducedMotion = useReducedMotion();
@@ -281,18 +281,18 @@ export function HeroEcosystemVisual() {
                 {/* Central Luminous Symmetry Axis & Baseline */}
                 <line
                   x1="150"
-                  y1="74"
+                  y1="52"
                   x2="150"
-                  y2="218"
+                  y2="232"
                   stroke="rgba(56,189,248,0.45)"
                   strokeWidth="1.2"
                   strokeDasharray="4 4"
                 />
                 <line
-                  x1="42"
-                  y1="206"
-                  x2="258"
-                  y2="206"
+                  x1="34"
+                  y1="222"
+                  x2="266"
+                  y2="222"
                   stroke="rgba(255,255,255,0.16)"
                   strokeWidth="1"
                 />
@@ -303,7 +303,7 @@ export function HeroEcosystemVisual() {
                   d={VAL_BLUE_SHIFTED}
                   fill="url(#valBlueFill)"
                   stroke="#185CFF"
-                  strokeWidth="2.6"
+                  strokeWidth="3.1"
                   strokeLinecap="round"
                   animate={
                     prefersReducedMotion
@@ -330,7 +330,7 @@ export function HeroEcosystemVisual() {
                   d={VAL_CYAN_SHIFTED}
                   fill="url(#valCyanFill)"
                   stroke="#38BDF8"
-                  strokeWidth="2.4"
+                  strokeWidth="2.9"
                   strokeLinecap="round"
                   animate={
                     prefersReducedMotion
@@ -354,11 +354,11 @@ export function HeroEcosystemVisual() {
                 {/* Peak Alignment Node */}
                 <motion.circle
                   cx="150"
-                  cy="98"
-                  r="4"
+                  cy="64"
+                  r="4.5"
                   fill="#FFFFFF"
                   stroke="#38BDF8"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   animate={
                     prefersReducedMotion
                       ? undefined
@@ -384,10 +384,25 @@ export function HeroEcosystemVisual() {
                 transition={{ duration: 0.3 }}
                 className="h-full w-full"
               >
+                <defs>
+                  <filter
+                    id="monWaveGlow"
+                    x="-15%"
+                    y="-15%"
+                    width="130%"
+                    height="130%"
+                  >
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
                 <line
-                  x1="28"
+                  x1="24"
                   y1="150"
-                  x2="272"
+                  x2="276"
                   y2="150"
                   stroke="rgba(255,255,255,0.14)"
                   strokeWidth="1"
@@ -399,8 +414,9 @@ export function HeroEcosystemVisual() {
                   d={MON_W1_A}
                   fill="none"
                   stroke="#185CFF"
-                  strokeWidth="2.8"
+                  strokeWidth="3.2"
                   strokeLinecap="round"
+                  filter="url(#monWaveGlow)"
                   animate={
                     prefersReducedMotion
                       ? undefined
@@ -419,8 +435,9 @@ export function HeroEcosystemVisual() {
                   d={MON_W2_A}
                   fill="none"
                   stroke="#38BDF8"
-                  strokeWidth="2.2"
+                  strokeWidth="2.8"
                   strokeLinecap="round"
+                  filter="url(#monWaveGlow)"
                   animate={
                     prefersReducedMotion
                       ? undefined
@@ -438,8 +455,8 @@ export function HeroEcosystemVisual() {
                   initial={{ d: MON_W3_A }}
                   d={MON_W3_A}
                   fill="none"
-                  stroke="rgba(255,255,255,0.75)"
-                  strokeWidth="1.5"
+                  stroke="rgba(255,255,255,0.78)"
+                  strokeWidth="2.2"
                   strokeLinecap="round"
                   animate={
                     prefersReducedMotion
@@ -453,17 +470,17 @@ export function HeroEcosystemVisual() {
                   }}
                 />
 
-                {/* 3 Luminous Micro-Cursors Riding the Wave Crests */}
+                {/* 3 Luminous Micro-Cursors Riding the High-Amplitude Wave Crests */}
                 <motion.circle
                   cx="84"
                   cy="150"
-                  r="4"
+                  r="4.5"
                   fill="#38BDF8"
-                  initial={{ cy: 176 }}
+                  initial={{ cy: 196 }}
                   animate={
                     prefersReducedMotion
                       ? undefined
-                      : { cy: [176, 124, 176] }
+                      : { cy: [196, 104, 196] }
                   }
                   transition={{
                     duration: 2.8,
@@ -474,15 +491,15 @@ export function HeroEcosystemVisual() {
                 <motion.circle
                   cx="150"
                   cy="150"
-                  r="4.5"
+                  r="5"
                   fill="#FFFFFF"
                   stroke="#185CFF"
-                  strokeWidth="2"
-                  initial={{ cy: 128 }}
+                  strokeWidth="2.2"
+                  initial={{ cy: 112 }}
                   animate={
                     prefersReducedMotion
                       ? undefined
-                      : { cy: [128, 172, 128] }
+                      : { cy: [112, 188, 112] }
                   }
                   transition={{
                     duration: 2.2,
@@ -493,13 +510,13 @@ export function HeroEcosystemVisual() {
                 <motion.circle
                   cx="216"
                   cy="150"
-                  r="3.5"
+                  r="4"
                   fill="#60A5FA"
-                  initial={{ cy: 168 }}
+                  initial={{ cy: 184 }}
                   animate={
                     prefersReducedMotion
                       ? undefined
-                      : { cy: [168, 132, 168] }
+                      : { cy: [184, 116, 184] }
                   }
                   transition={{
                     duration: 3.4,
