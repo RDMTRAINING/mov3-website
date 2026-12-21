@@ -110,9 +110,17 @@ export function HomeLatestUpdates() {
                       <img
                         src={featuredNews.mediaSrc}
                         alt={featuredNews.title}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                          featuredNews.mediaObjectPosition ?? "object-center"
+                        }`}
                         loading="lazy"
                       />
+                      {featuredNews.mediaBadge && (
+                        <span className="pointer-events-none absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur-sm">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#E6FF00]" />
+                          {featuredNews.mediaBadge}
+                        </span>
+                      )}
                     </div>
                   ) : null}
 

@@ -139,4 +139,44 @@ export const academyItems: AcademyItem[] = [
       },
     ],
   },
+  {
+    id: "corso-analisi-carico-esterno-tennis-2027",
+    code: "EDU-02",
+    category: "Corsi & Workshop",
+    title:
+      "Gestione ed Analisi del Carico Esterno nel Tennis (MOV3 × K-Sport) — Prossime Tappe Nord & Sud Italia",
+    subtitle:
+      "Dopo la tappa di Roma del 19 dicembre 2026 (Poliambulatorio PhysioTech), in arrivo due nuove edizioni 2027 nel Nord Italia e nel Sud Italia.",
+    summary:
+      "Corso teorico-pratico dedicato alla lettura e interpretazione dei dati GPS e IMU nel tennis moderno: parametri IMU nel microciclo, ACWR, Monotonia, Strain, gestione fisioterapica del giocatore e Protocollo Pratico Test MOV3 Tennis.",
+    dateOrStatus:
+      "Prossime Tappe Nord Italia & Sud Italia · Date in via di ufficializzazione",
+    audience: "Tecnici, Preparatori Atletici, Fisioterapisti, Academy e Club",
+    readTimeOrDuration: "1 giornata intensiva (09:30–17:00)",
+    tags: [
+      "Tennis IMU & GPS",
+      "MOV3 × K-Sport",
+      "Nord & Sud Italia",
+      "ACWR & Strain",
+    ],
+    highlights: [
+      "Tappa di Roma conclusa il 19 dicembre 2026 presso il Poliambulatorio PhysioTech.",
+      "Prossime 2 edizioni 2027 in programma nel Nord Italia e nel Sud Italia (date e sedi in via di ufficializzazione).",
+      "Contenuti ufficiali: parametri IMU per il tennis, microciclo, ACWR/Monotonia/Strain, fisioterapia e Protocollo Pratico Test MOV3 Tennis.",
+    ],
+    sections: [
+      {
+        heading: "Mattina (09:30–13:00) — Dati, Parametri IMU & Microciclo",
+        body: "Consapevolezza nell'analisi dei dati, panoramica sui principali parametri utilizzati, focus sui parametri IMU per il tennis e monitoraggio dei carichi nel microciclo tramite accelerometria triassiale.",
+      },
+      {
+        heading: "Pomeriggio (14:00–17:00) — Alto Livello, Clinica & Test MOV3 Tennis",
+        body: "Analisi nella preparazione di alto livello, gestione avanzata di ACWR, Monotonia e Strain, fisioterapia e gestione del giocatore e sessione operativa sul Protocollo Pratico Test MOV3 Tennis.",
+      },
+      {
+        heading: "Prossime Tappe 2027 — Nord & Sud Italia",
+        body: "Le date e le sedi ufficiali delle due nuove edizioni al Nord e al Sud Italia saranno comunicate a breve. Scrivici dalla pagina Contatti per ricevere in anteprima l'apertura delle iscrizioni.",
+      },
+    ],
+  },
 ];

@@ -12,6 +12,11 @@ import {
   Maximize2,
   Play,
   X,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  Sparkles,
+  ZoomIn,
 } from "lucide-react";
 import { newsItems, type NewsItem, type NewsTag } from "@/content/news";
 
@@ -28,7 +33,7 @@ function NewsMediaSurface({
   onExpand,
 }: {
   item: NewsItem;
-  onExpand: () => void;
+  onExpand: (index?: number) => void;
 }) {
   if (item.mediaSrc && item.mediaType === "image") {
     return (
@@ -36,12 +41,20 @@ function NewsMediaSurface({
         <img
           src={item.mediaSrc}
           alt={item.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover/media:scale-[1.03]"
+          className={`h-full w-full object-cover transition-transform duration-300 group-hover/media:scale-[1.03] ${
+            item.mediaObjectPosition ?? "object-center"
+          }`}
           loading="lazy"
         />
+        {item.mediaBadge && (
+          <span className="pointer-events-none absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#185CFF]" />
+            {item.mediaBadge}
+          </span>
+        )}
         <button
           type="button"
-          onClick={onExpand}
+          onClick={() => onExpand(0)}
           aria-label={`Ingrandisci immagine: ${item.title}`}
           className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 bg-slate-900/75 text-white backdrop-blur-sm transition-colors hover:bg-[#185CFF]"
         >
@@ -77,7 +90,7 @@ function NewsMediaSurface({
         )}
         <button
           type="button"
-          onClick={onExpand}
+          onClick={() => onExpand(0)}
           aria-label={`Apri video a schermo intero: ${item.title}`}
           className="absolute top-3 right-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 bg-slate-950/80 text-white backdrop-blur-sm transition-colors hover:bg-[#185CFF]"
         >
@@ -101,7 +114,6 @@ function NewsMediaSurface({
     );
   }
 
-  // Clean MOV3 Technical Placeholder when no mediaSrc is uploaded yet
   return (
     <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-slate-200 bg-[#0B1528] p-5 text-white">
       <div
@@ -140,7 +152,10 @@ export function NewsClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTag, setActiveTag] = useState<"Tutti" | NewsTag>("Tutti");
-  const [lightboxItem, setLightboxItem] = useState<NewsItem | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    item: NewsItem;
+    galleryIndex: number;
+  } | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -149,28 +164,42 @@ export function NewsClient() {
     const match = newsItems.find((item) => item.id === itemParam);
     if (match) {
       setHighlightedId(match.id);
-      if (match.mediaSrc) {
-        setLightboxItem(match);
+      if (match.mediaType === "video" && match.mediaSrc) {
+        setLightboxState({ item: match, galleryIndex: 0 });
       } else {
         const el = document.getElementById(`news-${match.id}`);
         if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
     }
   }, [searchParams]);
 
   function handleCloseLightbox() {
-    setLightboxItem(null);
+    setLightboxState(null);
     if (searchParams.get("item") || searchParams.get("id")) {
       router.replace("/news", { scroll: false });
     }
+  }
+
+  function stepGallery(delta: number) {
+    if (!lightboxState || !lightboxState.item.gallery) return;
+    const total = lightboxState.item.gallery.length;
+    setLightboxState({
+      ...lightboxState,
+      galleryIndex: (lightboxState.galleryIndex + delta + total) % total,
+    });
   }
 
   const filtered =
     activeTag === "Tutti"
       ? newsItems
       : newsItems.filter((item) => item.tag === activeTag);
+
+  const featuredArticle = filtered.find(
+    (item) => item.featured && item.gallery && item.gallery.length > 0
+  );
+  const regularItems = filtered.filter((item) => item.id !== featuredArticle?.id);
 
   return (
     <section className="bg-white py-16 sm:py-20">
@@ -209,7 +238,187 @@ export function NewsClient() {
           </p>
         </div>
 
-        {/* News & Media Grid */}
+        {/* FEATURED EDITORIAL ARTICLE WITH 3-IMAGE GALLERY (Photo + 2 Full Flyers, Zero Cropping!) */}
+        {featuredArticle && featuredArticle.gallery && (
+          <motion.article
+            id={`news-${featuredArticle.id}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className={`mt-10 scroll-mt-40 overflow-hidden rounded-2xl border bg-white shadow-[0_6px_28px_rgba(15,23,42,0.06)] ${
+              highlightedId === featuredArticle.id
+                ? "border-[#185CFF] ring-2 ring-[#185CFF]/25"
+                : "border-slate-200"
+            }`}
+          >
+            {/* Top Editorial Meta Header */}
+            <div className="border-b border-slate-200 bg-[#F8FAFC] px-6 py-5 sm:px-8">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#185CFF]/30 bg-[#185CFF]/10 px-3 py-0.5 font-semibold text-[#185CFF]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#185CFF]" />
+                  {featuredArticle.categoryLabel ?? featuredArticle.tag}
+                </span>
+                <span className="inline-flex items-center gap-1 text-slate-600">
+                  <Calendar className="h-3.5 w-3.5 text-[#185CFF]" />
+                  {featuredArticle.date}
+                </span>
+                {featuredArticle.location && (
+                  <span className="inline-flex items-center gap-1 text-slate-600">
+                    <MapPin className="h-3.5 w-3.5 text-[#185CFF]" />
+                    {featuredArticle.location}
+                  </span>
+                )}
+              </div>
+
+              <h2 className="mt-3 text-xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-2xl lg:text-[1.75rem]">
+                {featuredArticle.title}
+              </h2>
+            </div>
+
+            {/* 3-Image Visual Showcase: Main Event Photo + 2 Uncropped Flyers (object-contain) */}
+            <div className="border-b border-slate-200 bg-[#0B1528] p-4 sm:p-6">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                {/* Main Live Course Photo (Left 6 cols) */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxState({ item: featuredArticle, galleryIndex: 0 })
+                  }
+                  className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] lg:col-span-6 lg:aspect-auto lg:min-h-[380px]"
+                >
+                  <img
+                    src={featuredArticle.gallery[0].src}
+                    alt={featuredArticle.gallery[0].caption}
+                    className="h-full w-full object-cover object-[center_58%] transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#E6FF00]" />
+                    FOTO EVENTO · ROMA
+                  </span>
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/80 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-white backdrop-blur-sm transition-colors group-hover:bg-[#185CFF]">
+                    <ZoomIn className="h-3.5 w-3.5" />
+                    Ingrandisci
+                  </span>
+                </button>
+
+                {/* 2 Official Flyers (Right 6 cols, 2 columns side-by-side, STRICT object-contain — ZERO text cropped!) */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+                  {featuredArticle.gallery.slice(1).map((img, i) => (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() =>
+                        setLightboxState({
+                          item: featuredArticle,
+                          galleryIndex: i + 1,
+                        })
+                      }
+                      className="group relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-black p-2 text-left transition-colors hover:border-[#38BDF8]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.caption}
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                      <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/25 bg-slate-950/85 px-2 py-1 font-mono text-[9.5px] font-semibold text-white backdrop-blur-sm transition-colors group-hover:bg-[#185CFF]">
+                        <ZoomIn className="h-3 w-3" />
+                        {i === 0 ? "Locandina" : "Programma"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-3 text-center font-mono text-[10.5px] text-slate-400">
+                Clicca sulla foto o sulle due locandine per aprirle a schermo
+                intero e leggere il programma integrale.
+              </p>
+            </div>
+
+            {/* Technical Narrative + Highlights + Upcoming 2027 Callout */}
+            <div className="p-6 sm:p-8">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                {/* Narrative Copy (Left 7 cols) */}
+                <div className="space-y-4 text-sm leading-relaxed text-slate-700 sm:text-[15px] lg:col-span-7">
+                  {featuredArticle.bodyParagraphs?.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+
+                  {featuredArticle.programHighlights && (
+                    <div className="mt-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5">
+                      <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#185CFF]">
+                        Temi &amp; Moduli Trattati nella Giornata
+                      </p>
+                      <ul className="mt-3 space-y-2">
+                        {featuredArticle.programHighlights.map((hl) => (
+                          <li
+                            key={hl}
+                            className="flex items-start gap-2.5 text-xs font-medium text-slate-700 sm:text-sm"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#185CFF]" />
+                            <span>{hl}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                {/* Highlighted Callout Box: Upcoming North & South Italy 2027 Editions (Right 5 cols) */}
+                {featuredArticle.callout && (
+                  <div className="lg:col-span-5">
+                    <div className="flex h-full flex-col justify-between rounded-2xl border border-[#185CFF]/40 bg-[#0B1528] p-6 text-white shadow-[0_12px_32px_rgba(11,21,40,0.18)]">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6FF00] px-3 py-1 font-mono text-[10px] font-extrabold tracking-wider text-[#0B1528]">
+                          <Sparkles className="h-3 w-3" />
+                          {featuredArticle.callout.badge}
+                        </span>
+
+                        <h3 className="mt-4 text-lg font-bold leading-snug text-white sm:text-xl">
+                          {featuredArticle.callout.title}
+                        </h3>
+
+                        <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                          {featuredArticle.callout.text}
+                        </p>
+
+                        <div className="mt-5 grid grid-cols-2 gap-2.5">
+                          <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+                            <p className="font-mono text-[10px] font-bold text-[#60A5FA]">
+                              TAPPA NORD ITALIA
+                            </p>
+                            <p className="mt-1 text-xs text-slate-300">
+                              Data e sede in arrivo
+                            </p>
+                          </div>
+                          <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+                            <p className="font-mono text-[10px] font-bold text-[#60A5FA]">
+                              TAPPA SUD ITALIA
+                            </p>
+                            <p className="mt-1 text-xs text-slate-300">
+                              Data e sede in arrivo
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-6">
+                        <Link
+                          href={featuredArticle.callout.ctaHref}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#185CFF] px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(24,92,255,0.35)] transition-colors hover:bg-[#1045D1]"
+                        >
+                          {featuredArticle.callout.ctaLabel}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.article>
+        )}
+
+        {/* Regular News & Media Grid */}
         {filtered.length === 0 ? (
           <div className="mt-10 rounded-xl border border-slate-200 bg-[#F8FAFC] p-10 text-center">
             <p className="font-mono text-xs font-semibold text-slate-500">
@@ -220,9 +429,9 @@ export function NewsClient() {
               breve.
             </p>
           </div>
-        ) : (
+        ) : regularItems.length > 0 ? (
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((item, idx) => (
+            {regularItems.map((item, idx) => (
               <motion.article
                 key={item.id}
                 id={`news-${item.id}`}
@@ -238,7 +447,9 @@ export function NewsClient() {
               >
                 <NewsMediaSurface
                   item={item}
-                  onExpand={() => setLightboxItem(item)}
+                  onExpand={(gIdx = 0) =>
+                    setLightboxState({ item, galleryIndex: gIdx })
+                  }
                 />
 
                 <div className="flex flex-1 flex-col justify-between p-6">
@@ -291,60 +502,110 @@ export function NewsClient() {
               </motion.article>
             ))}
           </div>
-        )}
+        ) : null}
       </div>
 
-      {/* Media Lightbox Modal */}
+      {/* Full-Screen Media & Gallery Lightbox Modal */}
       <AnimatePresence>
-        {lightboxItem && lightboxItem.mediaSrc && (
+        {lightboxState && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleCloseLightbox}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-sm sm:p-5"
           >
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label={lightboxItem.title}
+              aria-label={lightboxState.item.title}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0B1528] shadow-2xl"
+              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0B1528] shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-white">
-                <div className="flex items-center gap-2">
-                  {lightboxItem.mediaType === "video" && (
-                    <Play className="h-4 w-4 text-[#60A5FA]" />
+              {/* Modal Header */}
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 text-white">
+                <div className="flex min-w-0 items-center gap-2">
+                  {lightboxState.item.mediaType === "video" && (
+                    <Play className="h-4 w-4 shrink-0 text-[#60A5FA]" />
                   )}
-                  <span className="text-sm font-semibold">
-                    {lightboxItem.title}
+                  <span className="truncate text-sm font-semibold">
+                    {lightboxState.item.gallery
+                      ? lightboxState.item.gallery[lightboxState.galleryIndex]
+                          ?.caption
+                      : lightboxState.item.title}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCloseLightbox}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
-                  aria-label="Chiudi anteprima media"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+
+                <div className="flex shrink-0 items-center gap-2">
+                  {lightboxState.item.gallery &&
+                    lightboxState.item.gallery.length > 1 && (
+                      <span className="font-mono text-xs text-slate-400">
+                        {lightboxState.galleryIndex + 1} /{" "}
+                        {lightboxState.item.gallery.length}
+                      </span>
+                    )}
+                  <button
+                    type="button"
+                    onClick={handleCloseLightbox}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
+                    aria-label="Chiudi anteprima media"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
-              <div className="p-4">
-                {lightboxItem.mediaType === "image" ? (
+              {/* Modal Body */}
+              <div className="relative flex flex-1 items-center justify-center overflow-auto p-4">
+                {lightboxState.item.gallery &&
+                lightboxState.item.gallery.length > 0 ? (
+                  <>
+                    <img
+                      src={
+                        lightboxState.item.gallery[lightboxState.galleryIndex]
+                          .src
+                      }
+                      alt={
+                        lightboxState.item.gallery[lightboxState.galleryIndex]
+                          .caption
+                      }
+                      className="mx-auto max-h-[78vh] w-auto max-w-full rounded-lg object-contain"
+                    />
+                    {lightboxState.item.gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => stepGallery(-1)}
+                          aria-label="Immagine precedente"
+                          className="absolute left-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-white backdrop-blur-sm transition-colors hover:bg-[#185CFF]"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => stepGallery(1)}
+                          aria-label="Immagine successiva"
+                          className="absolute right-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-white backdrop-blur-sm transition-colors hover:bg-[#185CFF]"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                      </>
+                    )}
+                  </>
+                ) : lightboxState.item.mediaType === "image" ? (
                   <img
-                    src={lightboxItem.mediaSrc}
-                    alt={lightboxItem.title}
-                    className="mx-auto max-h-[75vh] w-auto rounded-lg object-contain"
+                    src={lightboxState.item.mediaSrc}
+                    alt={lightboxState.item.title}
+                    className="mx-auto max-h-[78vh] w-auto rounded-lg object-contain"
                   />
-                ) : lightboxItem.mediaType === "video" ? (
+                ) : lightboxState.item.mediaType === "video" ? (
                   <div className="flex items-center justify-center">
                     <video
-                      src={lightboxItem.mediaSrc}
-                      poster={lightboxItem.poster}
+                      src={lightboxState.item.mediaSrc}
+                      poster={lightboxState.item.poster}
                       controls
                       autoPlay
                       playsInline
@@ -354,8 +615,8 @@ export function NewsClient() {
                 ) : (
                   <div className="aspect-video w-full">
                     <iframe
-                      src={lightboxItem.mediaSrc}
-                      title={lightboxItem.title}
+                      src={lightboxState.item.mediaSrc}
+                      title={lightboxState.item.title}
                       className="h-full w-full rounded-lg"
                       allowFullScreen
                     />
