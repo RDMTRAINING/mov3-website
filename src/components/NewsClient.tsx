@@ -17,15 +17,21 @@ import {
   CheckCircle2,
   Sparkles,
   ZoomIn,
+  BookOpen,
+  BarChart3,
 } from "lucide-react";
-import { newsItems, type NewsItem, type NewsTag } from "@/content/news";
+import { newsItems, type NewsItem } from "@/content/news";
+import { researchArticles } from "@/data/researchArticles";
 
-const TAG_FILTERS: Array<"Tutti" | NewsTag> = [
+type NewsFilterCategory =
+  | "Tutti"
+  | "Eventi & Academy"
+  | "Ricerca & Modelli di Prestazione";
+
+const CATEGORY_FILTERS: NewsFilterCategory[] = [
   "Tutti",
-  "Sul Campo",
-  "Corsi & Formazione",
-  "Tecnologia",
-  "Eventi",
+  "Eventi & Academy",
+  "Ricerca & Modelli di Prestazione",
 ];
 
 function NewsMediaSurface({
@@ -151,7 +157,8 @@ function NewsMediaSurface({
 export function NewsClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [activeTag, setActiveTag] = useState<"Tutti" | NewsTag>("Tutti");
+  const [activeFilter, setActiveFilter] =
+    useState<NewsFilterCategory>("Tutti");
   const [lightboxState, setLightboxState] = useState<{
     item: NewsItem;
     galleryIndex: number;
@@ -191,10 +198,15 @@ export function NewsClient() {
     });
   }
 
-  const filtered =
-    activeTag === "Tutti"
-      ? newsItems
-      : newsItems.filter((item) => item.tag === activeTag);
+  const showResearch =
+    activeFilter === "Tutti" ||
+    activeFilter === "Ricerca & Modelli di Prestazione";
+  const showEvents =
+    activeFilter === "Tutti" || activeFilter === "Eventi & Academy";
+
+  const filtered = showEvents ? newsItems : [];
+  const totalCount =
+    (showResearch ? researchArticles.length : 0) + filtered.length;
 
   const featuredArticle = filtered.find(
     (item) => item.featured && item.gallery && item.gallery.length > 0
@@ -204,39 +216,124 @@ export function NewsClient() {
   return (
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Tag Filter Bar */}
+        {/* Category Filter Bar */}
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
           <div
             role="tablist"
-            aria-label="Filtra news per categoria"
+            aria-label="Filtra contenuti News e Ricerca"
             className="inline-flex flex-wrap gap-2"
           >
-            {TAG_FILTERS.map((tag) => {
-              const active = activeTag === tag;
+            {CATEGORY_FILTERS.map((category) => {
+              const active = activeFilter === category;
               return (
                 <button
-                  key={tag}
+                  key={category}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveTag(tag)}
+                  onClick={() => setActiveFilter(category)}
                   className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-all ${
                     active
                       ? "border-[#185CFF] bg-[#185CFF] text-white shadow-sm"
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#185CFF]/50 hover:bg-white hover:text-[#185CFF]"
                   }`}
                 >
-                  {tag}
+                  {category}
                 </button>
               );
             })}
           </div>
 
           <p className="font-mono text-xs text-slate-500">
-            {filtered.length}{" "}
-            {filtered.length === 1 ? "AGGIORNAMENTO" : "AGGIORNAMENTI"}
+            {totalCount}{" "}
+            {totalCount === 1 ? "CONTENUTO" : "CONTENUTI"}
           </p>
         </div>
+
+        {/* HOSTED SCIENTIFIC RESEARCH CARDS (RDM Authorship / MOV3 Hosting Platform) */}
+        {showResearch && (
+          <div className="mt-10 space-y-6">
+            {researchArticles.map((article) => (
+              <motion.article
+                key={article.slug}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="overflow-hidden rounded-2xl border border-[#185CFF]/35 bg-[#0B1528] text-white shadow-[0_10px_34px_rgba(11,21,40,0.16)]"
+              >
+                <div className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-12">
+                  {/* Left: RDM Authorship Logo + Content */}
+                  <div className="lg:col-span-8">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/45 bg-[#E6FF00]/15 px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[#E6FF00]">
+                        <BookOpen className="h-3 w-3" />
+                        {article.badge}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[#60A5FA]">
+                        <BarChart3 className="h-3.5 w-3.5" />8 Grafici
+                        Interattivi · Collana 12 Capitoli
+                      </span>
+                    </div>
+
+                    <h2 className="mt-4 text-xl font-extrabold leading-snug tracking-tight text-white sm:text-2xl">
+                      {article.title}
+                    </h2>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                      {article.excerpt}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={`/news/${article.slug}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#185CFF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(24,92,255,0.35)] transition-colors hover:bg-[#1045D1]"
+                      >
+                        Leggi Capitolo 1 &amp; Grafici
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <span className="font-mono text-[11px] text-slate-400">
+                        {article.readTime}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right: Clear Two-Tier Visual Hierarchy (RDM Author vs MOV3 Platform) */}
+                  <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 lg:col-span-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-white p-2">
+                        <img
+                          src={article.authorLogo}
+                          alt="Logo RDM — Riccardo Di Maio"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#E6FF00]">
+                          AUTORE ORIGINALE
+                        </p>
+                        <p className="mt-0.5 text-xs font-bold text-white">
+                          Riccardo Di Maio (RDM, 2021)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2.5 border-t border-white/10 pt-3">
+                      <img
+                        src="/images/logo-circle.svg"
+                        alt="MOV3"
+                        className="h-6 w-6 shrink-0 rounded-full object-cover"
+                      />
+                      <p className="text-[11px] leading-snug text-slate-300">
+                        Pubblicato e ospitato su piattaforma{" "}
+                        <strong className="text-white">MOV3</strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        )}
 
         {/* FEATURED EDITORIAL ARTICLE WITH 3-IMAGE GALLERY (Photo + 2 Full Flyers, Zero Cropping!) */}
         {featuredArticle && featuredArticle.gallery && (
@@ -419,7 +516,7 @@ export function NewsClient() {
         )}
 
         {/* Regular News & Media Grid */}
-        {filtered.length === 0 ? (
+        {totalCount === 0 ? (
           <div className="mt-10 rounded-xl border border-slate-200 bg-[#F8FAFC] p-10 text-center">
             <p className="font-mono text-xs font-semibold text-slate-500">
               NESSUN ELEMENTO IN QUESTA CATEGORIA
