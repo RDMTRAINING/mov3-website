@@ -21,7 +21,7 @@ import {
   type AcademyCategory,
   type AcademyItem,
 } from "@/content/academy";
-import { researchArticles } from "@/data/researchArticles";
+import { researchCollections } from "@/data/researchArticles";
 
 const FILTERS: Array<"Tutti" | AcademyCategory> = [
   "Tutti",
@@ -81,87 +81,136 @@ export function AcademyClient() {
               </p>
             </div>
             <span className="font-mono text-[11px] font-semibold text-slate-500">
-              {researchArticles.length}{" "}
-              {researchArticles.length === 1
-                ? "CAPITOLO PUBBLICATO"
-                : "CAPITOLI PUBBLICATI"}
+              {researchCollections.length}{" "}
+              {researchCollections.length === 1
+                ? "MONOGRAFIA PUBBLICATA"
+                : "MONOGRAFIE PUBBLICATE"}
             </span>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {researchArticles.map((article) => (
+          <div
+            className={`mt-6 grid grid-cols-1 gap-6 ${
+              researchCollections.length > 1 ? "lg:grid-cols-2" : ""
+            }`}
+          >
+            {researchCollections.map((study) => (
               <motion.article
-                key={article.slug}
+                key={study.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#185CFF]/35 bg-[#0B1528] p-6 text-white shadow-[0_10px_28px_rgba(11,21,40,0.14)]"
+                className="relative overflow-hidden rounded-2xl border border-[#185CFF]/35 bg-[#0B1528] p-6 text-white shadow-[0_14px_38px_rgba(11,21,40,0.16)] sm:p-8"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/45 bg-[#E6FF00]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#E6FF00]">
-                      <BookOpen className="h-3 w-3" />
-                      PARTE {article.chapterNumber} DI {article.totalChapters}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#60A5FA]">
-                      <BarChart3 className="h-3 w-3" />
-                      {article.chartCount} Grafici Interattivi
+                <div
+                  aria-hidden="true"
+                  className="bg-navy-grid pointer-events-none absolute inset-0 opacity-60"
+                />
+
+                <div className="relative space-y-6">
+                  {/* Top Badges Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/45 bg-[#E6FF00]/15 px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider text-[#E6FF00]">
+                        <BookOpen className="h-3.5 w-3.5" />
+                        {study.badge}
+                      </span>
+                      <span className="inline-flex items-center rounded-full border border-[#185CFF]/50 bg-[#185CFF]/20 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-[#93C5FD]">
+                        {study.sportCategory}
+                      </span>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#60A5FA]">
+                      <BarChart3 className="h-3.5 w-3.5" />
+                      60+ Grafici &amp; Tabelle Interattive
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-extrabold leading-snug tracking-tight text-white">
-                    {article.title}
-                  </h3>
-
-                  <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                    {article.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-5 space-y-4 border-t border-white/10 pt-4">
-                  {/* Clear Two-Tier Authorship (RDM) vs Hosting (MOV3 Academy) */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-10 w-14 shrink-0 items-center justify-center rounded-md bg-white p-1.5">
+                  {/* Two-Tier Authorship (RDM) vs Hosting Platform (MOV3 Academy) */}
+                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-12 w-18 shrink-0 items-center justify-center rounded-lg bg-white p-2 shadow-sm">
                         <img
-                          src={article.authorLogo}
-                          alt="Logo RDM — Riccardo Di Maio"
+                          src={study.authorLogo}
+                          alt={`Logo ${study.authorBrand} — ${study.authorName}`}
                           className="h-full w-full object-contain"
                         />
                       </div>
                       <div>
-                        <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#E6FF00]">
-                          AUTORE ORIGINALE
+                        <p className="font-mono text-[9.5px] font-bold uppercase tracking-widest text-[#E6FF00]">
+                          PATERNITÀ ESCLUSIVA DELLA RICERCA
                         </p>
-                        <p className="text-xs font-bold text-white">
-                          Riccardo Di Maio (RDM, {article.originalYear})
+                        <p className="mt-0.5 text-sm font-bold text-white">
+                          Ricerca originale {study.authorName} ({study.authorBrand},{" "}
+                          {study.year})
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">
+                    <div className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5">
                       <img
                         src="/images/logo-circle.svg"
                         alt="MOV3"
-                        className="h-4 w-4 shrink-0 rounded-full object-cover"
+                        className="h-5 w-5 shrink-0 rounded-full object-cover"
                       />
-                      <span className="font-mono text-[9.5px] text-slate-300">
-                        Ospitato su MOV3 Academy
-                      </span>
+                      <div className="leading-tight">
+                        <p className="font-mono text-[9px] uppercase tracking-wider text-slate-400">
+                          Piattaforma ospitante
+                        </p>
+                        <p className="font-mono text-[10.5px] font-semibold text-slate-200">
+                          {study.hostedBy}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
-                      <Database className="h-3 w-3 text-[#60A5FA]" />
-                      Dataset 2014–2020 · &gt;100 match
-                    </span>
+                  {/* Title & Executive Summary */}
+                  <div>
+                    <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
+                      {study.title}
+                    </h3>
+                    <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                      {study.executiveSummary}
+                    </p>
+                  </div>
+
+                  {/* Compact 10-Topic Pills Overview */}
+                  <div>
+                    <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-widest text-slate-400">
+                      <Database className="h-3.5 w-3.5 text-[#60A5FA]" />
+                      Struttura dell&apos;Opera ({study.chapterSlugs.length} Capitoli)
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {study.topicsOverview.map((topic) => (
+                        <span
+                          key={topic}
+                          className="rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Footer Row: Dataset Badges + Primary CTA */}
+                  <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
+                    <div className="flex flex-wrap gap-2">
+                      {study.datasetBadges.map((b) => (
+                        <span
+                          key={b}
+                          className="rounded-md border border-[#60A5FA]/25 bg-[#185CFF]/15 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#93C5FD]"
+                        >
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+
                     <Link
-                      href={`/academy/ricerca/${article.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#185CFF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1045D1]"
+                      href={`/academy/ricerca/${study.collectionSlug}`}
+                      className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#185CFF] px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-[#1045D1]"
                     >
-                      Leggi Capitolo {article.chapterNumber}
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      Esplora la Ricerca Completa ({study.chapterSlugs.length}{" "}
+                      Capitoli)
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>

@@ -19,17 +19,22 @@ export function ResearchSeriesIndex({
       className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3.5">
-        <div className="flex items-center gap-2">
+        <Link
+          href="/academy/ricerca/rugby-sevens-modello-di-prestazione"
+          className="group flex items-center gap-2 transition-colors hover:text-[#185CFF]"
+        >
           <BookOpen className="h-4 w-4 text-[#185CFF]" />
-          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 group-hover:text-[#185CFF]">
             Indice dell&apos;Opera — Rugby Sevens: Studio del Modello di
             Prestazione (RDM)
           </h2>
-        </div>
-        <span className="font-mono text-[10.5px] font-semibold text-[#185CFF]">
-          COLLANA IN {RUGBY_7S_SERIES.length} CAPITOLI · {publishedCount}{" "}
-          PUBBLICATI
-        </span>
+        </Link>
+        <Link
+          href="/academy/ricerca/rugby-sevens-modello-di-prestazione"
+          className="font-mono text-[10.5px] font-semibold text-[#185CFF] hover:underline"
+        >
+          SOMMARIO GENERALE ({publishedCount}/{RUGBY_7S_SERIES.length}) ↗
+        </Link>
       </div>
 
       <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

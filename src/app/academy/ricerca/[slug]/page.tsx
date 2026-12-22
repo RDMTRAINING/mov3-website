@@ -3,10 +3,14 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
+  getCollectionArticles,
   getResearchArticleBySlug,
+  getResearchCollectionBySlug,
   researchArticles,
+  researchCollections,
 } from "@/data/researchArticles";
 import { ResearchAttributionHeader } from "@/components/research/ResearchAttributionHeader";
+import { ResearchCollectionHub } from "@/components/research/ResearchCollectionHub";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
 import { Rugby7sPart3Article } from "@/components/research/Rugby7sPart3Article";
@@ -23,15 +27,37 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return researchArticles.map((article) => ({
-    slug: article.slug,
-  }));
+  return [
+    ...researchCollections.map((collection) => ({
+      slug: collection.collectionSlug,
+    })),
+    ...researchArticles.map((article) => ({
+      slug: article.slug,
+    })),
+  ];
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  const collection = getResearchCollectionBySlug(slug);
+  if (collection) {
+    return {
+      title: `${collection.title} — Monografia RDM`,
+      description: collection.executiveSummary,
+      alternates: {
+        canonical: `/academy/ricerca/${collection.collectionSlug}`,
+      },
+      openGraph: {
+        title: collection.title,
+        description: collection.executiveSummary,
+        type: "article",
+      },
+    };
+  }
+
   const article = getResearchArticleBySlug(slug);
   if (!article) {
     return { title: "Articolo non trovato" };
@@ -54,6 +80,21 @@ export default async function AcademyResearchArticlePage({
   params,
 }: PageProps) {
   const { slug } = await params;
+
+  const collection = getResearchCollectionBySlug(slug);
+  if (collection) {
+    const articles = getCollectionArticles(collection);
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar />
+        <main className="flex-1">
+          <ResearchCollectionHub collection={collection} articles={articles} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   const article = getResearchArticleBySlug(slug);
 
   if (!article) {

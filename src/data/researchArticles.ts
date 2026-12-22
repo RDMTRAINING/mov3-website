@@ -80,6 +80,7 @@ export const RUGBY_7S_SERIES: SeriesChapter[] = [
 
 export interface ResearchArticleMeta {
   slug: string;
+  collectionSlug: string;
   chapterNumber: number;
   totalChapters: number;
   seriesTitle: string;
@@ -101,6 +102,7 @@ export interface ResearchArticleMeta {
 }
 
 const SHARED_META = {
+  collectionSlug: "rugby-sevens-modello-di-prestazione",
   totalChapters: 10,
   seriesTitle: "Rugby Sevens — Studio del Modello di Prestazione (RDM)",
   authorName: "Riccardo Di Maio",
@@ -276,6 +278,98 @@ export const researchArticles: ResearchArticleMeta[] = [
     tags: ["Union vs Sevens", "Conclusioni Modello", "Master Dashboard", "Sintesi 10 Capitoli"],
   },
 ];
+
+export interface ResearchCollection {
+  id: string;
+  collectionSlug: string;
+  badge: string;
+  sportCategory: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  author: string;
+  authorName: string;
+  authorBrand: string;
+  authorLogo: string;
+  authorRoleInMov3: string;
+  year: string;
+  hostedBy: string;
+  hostedLabel: string;
+  datasetSummary: string;
+  datasetBadges: string[];
+  kpiStats: { label: string; value: string }[];
+  executiveSummary: string;
+  methodologicalIntro: string;
+  topicsOverview: string[];
+  chapterSlugs: string[];
+}
+
+export const researchCollections: ResearchCollection[] = [
+  {
+    id: "rdm-rugby-sevens-2021",
+    collectionSlug: "rugby-sevens-modello-di-prestazione",
+    badge: "MONOGRAFIA SCIENTIFICA // 10 CAPITOLI INTERATTIVI",
+    sportCategory: "RUGBY SEVENS",
+    title: "Rugby Sevens — Studio del Modello di Prestazione",
+    shortTitle: "Rugby Sevens — Modello di Prestazione",
+    subtitle:
+      "Indagine longitudinale completa sul modello prestativo del Rugby Sevens internazionale europeo: dalle sequenze di gioco ai profili metabolici, cinematici, neuromuscolari, tattici e al confronto con il Rugby a 15.",
+    author: "Riccardo Di Maio (RDM)",
+    authorName: "Riccardo Di Maio",
+    authorBrand: "RDM",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+    year: "2021",
+    hostedBy: "MOV3 Academy",
+    hostedLabel: "Ospitato e reso disponibile su piattaforma didattica MOV3 Academy",
+    datasetSummary:
+      "Dataset proprietario RDM: 6 anni di attività internazionale europea Rugby Sevens (2014–2020), oltre 100 match monitorati e circa 1.200 sequenze di gioco analizzate.",
+    datasetBadges: [
+      "2014–2020 (6 anni)",
+      ">100 Match Internazionali",
+      "~1.200 Sequenze",
+      "10 Capitoli Interattivi",
+    ],
+    kpiStats: [
+      { value: "6 Anni", label: "2014–2020 Attività Europea" },
+      { value: ">100", label: "Match Internazionali Monitorati" },
+      { value: "~1.200", label: "Sequenze di Gioco Analizzate" },
+      { value: "10", label: "Capitoli Monografici Completi" },
+      { value: "60+", label: "Grafici & Tabelle Interattive" },
+    ],
+    executiveSummary:
+      "Ricerca longitudinale condotta su 6 anni di attività internazionale europea (2014–2020, oltre 100 gare monitorate e circa 1.200 sequenze): dalla struttura temporale delle sequenze di gioco fino ai profili di distanza, potenza metabolica, accelerazioni velocità-dipendenti, alta velocità, azioni intense reiterate, recupero, cambi di direzione, possesso palla e confronto diretto con il Rugby a 15.",
+    methodologicalIntro:
+      "Questa monografia raccoglie in 10 capitoli navigabili l'intero studio originale di Riccardo Di Maio (RDM, 2021) sul modello di prestazione del Rugby Sevens. Ogni capitolo integra la trattazione scientifica con grafici interattivi nativi, correlazioni statistiche e sintesi operative pensate per preparatori atletici, sport scientist, fisioterapisti e staff tecnici.",
+    topicsOverview: [
+      "1. Sequenze di gioco",
+      "2. Distanza",
+      "3. Potenza Metabolica",
+      "4. Accelerazioni Intense",
+      "5. Velocità",
+      "6. Azioni Intense & Reiterazioni",
+      "7. Recupero",
+      "8. Cambi di direzione",
+      "9. Possesso e risultato",
+      "10. Union vs Sevens & Conclusioni",
+    ],
+    chapterSlugs: researchArticles.map((a) => a.slug),
+  },
+];
+
+export function getResearchCollectionBySlug(
+  slug: string
+): ResearchCollection | undefined {
+  return researchCollections.find((c) => c.collectionSlug === slug);
+}
+
+export function getCollectionArticles(
+  collection: ResearchCollection
+): ResearchArticleMeta[] {
+  return collection.chapterSlugs
+    .map((s) => getResearchArticleBySlug(s))
+    .filter((a): a is ResearchArticleMeta => Boolean(a));
+}
 
 export function getResearchArticleBySlug(
   slug: string

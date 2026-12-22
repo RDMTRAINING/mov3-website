@@ -17,35 +17,38 @@ export function ResearchAttributionHeader({
       />
 
       <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
-        {/* Breadcrumb & Back Link to /academy#ricerca */}
+        {/* Breadcrumb: Academy -> Monograph Hub -> Chapter */}
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-slate-400"
         >
-          <Link href="/academy" className="transition-colors hover:text-white">
-            Academy
-          </Link>
-          <ChevronRight className="h-3 w-3 text-slate-500" />
           <Link
             href="/academy#ricerca"
             className="transition-colors hover:text-white"
           >
-            Ricerca &amp; Modelli di Prestazione
+            Academy
+          </Link>
+          <ChevronRight className="h-3 w-3 text-slate-500" />
+          <Link
+            href={`/academy/ricerca/${article.collectionSlug}`}
+            className="transition-colors hover:text-white"
+          >
+            Rugby Sevens — Modello di Prestazione
           </Link>
           <ChevronRight className="h-3 w-3 text-slate-500" />
           <span className="font-semibold text-white">
-            Rugby Sevens — Parte {article.chapterNumber}
+            {article.shortTitle}
           </span>
         </nav>
 
         {/* Back link & Chapter Badge */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/academy#ricerca"
+            href={`/academy/ricerca/${article.collectionSlug}`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-[#185CFF] hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Torna ad Academy
+            Torna all&apos;Indice dello Studio
           </Link>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/40 bg-[#E6FF00]/10 px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider text-[#E6FF00]">

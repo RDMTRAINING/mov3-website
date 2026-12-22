@@ -30,15 +30,15 @@ export function ResearchChapterNav({
           </Link>
         ) : (
           <Link
-            href="/academy#ricerca"
+            href="/academy/ricerca/rugby-sevens-modello-di-prestazione"
             className="group flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 transition-all hover:border-[#185CFF] hover:bg-white"
           >
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 group-hover:text-[#185CFF]">
               <ArrowLeft className="h-3.5 w-3.5" />
-              Libreria Scientifica
+              Sommario dello Studio
             </span>
             <p className="mt-2 text-sm font-bold text-slate-900 group-hover:text-[#185CFF]">
-              Torna a MOV3 Academy
+              Torna all&apos;Indice dello Studio
             </p>
           </Link>
         )}
@@ -71,7 +71,7 @@ export function ResearchChapterNav({
           </div>
         ) : (
           <Link
-            href="/academy#ricerca"
+            href="/academy/ricerca/rugby-sevens-modello-di-prestazione"
             className="group flex h-full flex-col items-end justify-between rounded-xl border border-[#185CFF]/35 bg-[#185CFF]/[0.04] p-4 text-right transition-all hover:border-[#185CFF] hover:bg-[#185CFF]/[0.08]"
           >
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#185CFF]">
@@ -79,7 +79,7 @@ export function ResearchChapterNav({
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
             <p className="mt-2 text-sm font-bold text-slate-900 group-hover:text-[#185CFF]">
-              Torna alla Libreria MOV3 Academy
+              Torna al Sommario Generale dello Studio
             </p>
           </Link>
         )}
