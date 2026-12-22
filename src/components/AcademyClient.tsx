@@ -88,91 +88,81 @@ export function AcademyClient() {
             </span>
           </div>
 
-          <div className="mt-6 space-y-5">
+          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
             {researchArticles.map((article) => (
               <motion.article
                 key={article.slug}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
-                className="overflow-hidden rounded-2xl border border-[#185CFF]/35 bg-[#0B1528] text-white shadow-[0_10px_32px_rgba(11,21,40,0.16)]"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#185CFF]/35 bg-[#0B1528] p-6 text-white shadow-[0_10px_28px_rgba(11,21,40,0.14)]"
               >
-                <div className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-12">
-                  {/* Left: Series Title, Excerpt & CTA */}
-                  <div className="lg:col-span-8">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/45 bg-[#E6FF00]/15 px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[#E6FF00]">
-                        <BookOpen className="h-3 w-3" />
-                        {article.badge}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[#60A5FA]">
-                        <BarChart3 className="h-3.5 w-3.5" />
-                        Capitolo {article.chapterNumber} di{" "}
-                        {article.totalChapters} · 8 Grafici Interattivi
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 text-xl font-extrabold leading-snug tracking-tight text-white sm:text-2xl">
-                      Rugby Sevens — Studio del Modello di Prestazione (Capitolo
-                      1 di 12)
-                    </h3>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                      {article.excerpt}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap items-center gap-4">
-                      <Link
-                        href={`/academy/ricerca/${article.slug}`}
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#185CFF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(24,92,255,0.35)] transition-colors hover:bg-[#1045D1]"
-                      >
-                        Leggi Capitolo 1 &amp; Grafici
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                      <span className="font-mono text-[11px] text-slate-400">
-                        {article.readTime}
-                      </span>
-                    </div>
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/45 bg-[#E6FF00]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#E6FF00]">
+                      <BookOpen className="h-3 w-3" />
+                      PARTE {article.chapterNumber} DI {article.totalChapters}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#60A5FA]">
+                      <BarChart3 className="h-3 w-3" />
+                      {article.chartCount} Grafici Interattivi
+                    </span>
                   </div>
 
-                  {/* Right: Clear RDM Authorship vs MOV3 Academy Hosting Platform */}
-                  <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 lg:col-span-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-white p-2">
+                  <h3 className="mt-4 text-lg font-extrabold leading-snug tracking-tight text-white">
+                    {article.title}
+                  </h3>
+
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                    {article.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-5 space-y-4 border-t border-white/10 pt-4">
+                  {/* Clear Two-Tier Authorship (RDM) vs Hosting (MOV3 Academy) */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-10 w-14 shrink-0 items-center justify-center rounded-md bg-white p-1.5">
                         <img
                           src={article.authorLogo}
                           alt="Logo RDM — Riccardo Di Maio"
                           className="h-full w-full object-contain"
                         />
                       </div>
-                      <div className="min-w-0">
-                        <p className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#E6FF00]">
+                      <div>
+                        <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#E6FF00]">
                           AUTORE ORIGINALE
                         </p>
-                        <p className="mt-0.5 text-xs font-bold text-white">
+                        <p className="text-xs font-bold text-white">
                           Riccardo Di Maio (RDM, {article.originalYear})
                         </p>
                       </div>
                     </div>
 
-                    <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-300">
-                      <Database className="mt-0.5 h-3 w-3 shrink-0 text-[#60A5FA]" />
-                      <span>
-                        Dataset proprietario RDM: 6 anni (2014–2020), &gt;100
-                        match, ~1.200 sequenze.
-                      </span>
-                    </p>
-
-                    <div className="flex items-center gap-2.5 border-t border-white/10 pt-3">
+                    <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">
                       <img
                         src="/images/logo-circle.svg"
                         alt="MOV3"
-                        className="h-6 w-6 shrink-0 rounded-full object-cover"
+                        className="h-4 w-4 shrink-0 rounded-full object-cover"
                       />
-                      <p className="text-[11px] leading-snug text-slate-300">
-                        {article.publishedOnPlatformLabel}
-                      </p>
+                      <span className="font-mono text-[9.5px] text-slate-300">
+                        Ospitato su MOV3 Academy
+                      </span>
                     </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
+                      <Database className="h-3 w-3 text-[#60A5FA]" />
+                      Dataset 2014–2020 · &gt;100 match
+                    </span>
+                    <Link
+                      href={`/academy/ricerca/${article.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#185CFF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1045D1]"
+                    >
+                      Leggi Capitolo {article.chapterNumber}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
               </motion.article>

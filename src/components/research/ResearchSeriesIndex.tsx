@@ -9,6 +9,10 @@ interface ResearchSeriesIndexProps {
 export function ResearchSeriesIndex({
   activeChapter,
 }: ResearchSeriesIndexProps) {
+  const publishedCount = RUGBY_7S_SERIES.filter(
+    (c) => c.status === "published"
+  ).length;
+
   return (
     <nav
       aria-label="Indice dell'opera Rugby Sevens RDM"
@@ -23,7 +27,8 @@ export function ResearchSeriesIndex({
           </h2>
         </div>
         <span className="font-mono text-[10.5px] font-semibold text-[#185CFF]">
-          COLLANA IN 12 CAPITOLI
+          COLLANA IN {RUGBY_7S_SERIES.length} CAPITOLI · {publishedCount}{" "}
+          PUBBLICATI
         </span>
       </div>
 
@@ -53,7 +58,7 @@ export function ResearchSeriesIndex({
                   href={`/academy/ricerca/${chapter.slug}`}
                   className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#185CFF] hover:text-[#185CFF]"
                 >
-                  <span className="font-mono text-[10px] text-[#185CFF]">
+                  <span className="font-mono text-[10px] font-bold text-[#185CFF]">
                     {chapter.number}.
                   </span>
                   <span className="truncate">{chapter.title}</span>
@@ -79,8 +84,9 @@ export function ResearchSeriesIndex({
         })}
       </ol>
       <p className="mt-3 font-mono text-[10.5px] text-slate-500">
-        Capitolo 1 disponibile ora · I capitoli 2–12 saranno pubblicati in
-        sequenza su questa piattaforma.
+        Capitoli 1–{publishedCount} disponibili ora · I capitoli{" "}
+        {publishedCount + 1}–{RUGBY_7S_SERIES.length} saranno pubblicati in
+        sequenza nella libreria didattica MOV3 Academy.
       </p>
     </nav>
   );

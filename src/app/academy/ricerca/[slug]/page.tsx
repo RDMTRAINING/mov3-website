@@ -8,6 +8,9 @@ import {
 } from "@/data/researchArticles";
 import { ResearchAttributionHeader } from "@/components/research/ResearchAttributionHeader";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
+import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
+import { Rugby7sPart3Article } from "@/components/research/Rugby7sPart3Article";
+import { Rugby7sPart4Article } from "@/components/research/Rugby7sPart4Article";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -56,7 +59,18 @@ export default async function AcademyResearchArticlePage({
       <Navbar />
       <main className="flex-1">
         <ResearchAttributionHeader article={article} />
-        <Rugby7sPart1Article article={article} />
+        {article.chapterNumber === 1 && (
+          <Rugby7sPart1Article article={article} />
+        )}
+        {article.chapterNumber === 2 && (
+          <Rugby7sPart2Article article={article} />
+        )}
+        {article.chapterNumber === 3 && (
+          <Rugby7sPart3Article article={article} />
+        )}
+        {article.chapterNumber === 4 && (
+          <Rugby7sPart4Article article={article} />
+        )}
       </main>
       <Footer />
     </div>

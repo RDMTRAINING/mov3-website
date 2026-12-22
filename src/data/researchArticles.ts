@@ -1,11 +1,10 @@
 /**
  * ============================================================================
- * COLLANA SCIENTIFICA RDM — Architettura Scalabile in 12 Capitoli
+ * COLLANA SCIENTIFICA RDM — Architettura Scalabile in 10 Capitoli
  * ============================================================================
  * Tutti gli studi presenti in questa collana sono ricerche originali di
- * Riccardo Di Maio (RDM, 2021), ospitate e divulgate sulla piattaforma MOV3.
- * Per pubblicare i capitoli 2–12, aggiungi un nuovo oggetto in `researchArticles`
- * e imposta `status: "published"` sul capitolo corrispondente in `RUGBY_7S_SERIES`.
+ * Riccardo Di Maio (RDM, 2021), ospitate e divulgate nella libreria didattica
+ * di MOV3 Academy.
  * ============================================================================
  */
 
@@ -23,17 +22,30 @@ export const RUGBY_7S_SERIES: SeriesChapter[] = [
     slug: "rugby-sevens-modello-di-prestazione-parte-1-sequenze-di-gioco",
     status: "published",
   },
-  { number: 2, title: "Distanza", status: "upcoming" },
-  { number: 3, title: "Potenza Metabolica", status: "upcoming" },
-  { number: 4, title: "Accelerazioni Intense", status: "upcoming" },
+  {
+    number: 2,
+    title: "Distanza",
+    slug: "rugby-sevens-modello-di-prestazione-parte-2-distanza",
+    status: "published",
+  },
+  {
+    number: 3,
+    title: "Potenza Metabolica",
+    slug: "rugby-sevens-modello-di-prestazione-parte-3-potenza-metabolica",
+    status: "published",
+  },
+  {
+    number: 4,
+    title: "Accelerazioni e Decelerazioni Intense",
+    slug: "rugby-sevens-modello-di-prestazione-parte-4-accelerazioni-decelerazioni-intense",
+    status: "published",
+  },
   { number: 5, title: "Velocità", status: "upcoming" },
   { number: 6, title: "Azioni Intense", status: "upcoming" },
   { number: 7, title: "Recupero", status: "upcoming" },
   { number: 8, title: "Cambi di direzione", status: "upcoming" },
   { number: 9, title: "Possesso e risultato", status: "upcoming" },
-  { number: 10, title: "Lotta/contatto", status: "upcoming" },
-  { number: 11, title: "Union - Sevens", status: "upcoming" },
-  { number: 12, title: "Conclusioni", status: "upcoming" },
+  { number: 10, title: "Union vs Sevens & Conclusioni", status: "upcoming" },
 ];
 
 export interface ResearchArticleMeta {
@@ -42,6 +54,7 @@ export interface ResearchArticleMeta {
   totalChapters: number;
   seriesTitle: string;
   badge: string;
+  shortTitle: string;
   title: string;
   subtitle: string;
   excerpt: string;
@@ -53,39 +66,88 @@ export interface ResearchArticleMeta {
   datasetSummary: string;
   publishedOnPlatformLabel: string;
   readTime: string;
+  chartCount: number;
   tags: string[];
 }
 
+const SHARED_META = {
+  totalChapters: 10,
+  seriesTitle: "Rugby Sevens — Studio del Modello di Prestazione (RDM)",
+  authorName: "Riccardo Di Maio",
+  authorBrand: "RDM",
+  authorLogo: "/images/authors/logo-rdm.png",
+  authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+  originalYear: "2021",
+  datasetSummary:
+    "Dataset proprietario RDM: 6 anni di attività internazionale europea Rugby Sevens (2014–2020), oltre 100 match monitorati e circa 1.200 sequenze di gioco analizzate.",
+  publishedOnPlatformLabel:
+    "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+} as const;
+
 export const researchArticles: ResearchArticleMeta[] = [
   {
+    ...SHARED_META,
     slug: "rugby-sevens-modello-di-prestazione-parte-1-sequenze-di-gioco",
     chapterNumber: 1,
-    totalChapters: 12,
-    seriesTitle: "Rugby Sevens — Studio del Modello di Prestazione (RDM)",
     badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 1",
+    shortTitle: "Parte 1: Introduzione & Sequenze di Gioco",
     title:
-      "Rugby Sevens — Studio del Modello di Prestazione (Parte 1: Introduzione e Sequenze di Gioco)",
+      "Rugby Sevens — Parte 1: Introduzione e Sequenze di Gioco",
     subtitle:
       "Tempo totale, tempo effettivo, rapporto Work : Rest, distribuzione delle durate e delle pause di recupero e confronto prestativo contro 8 Nazionali europee su 6 anni di attività internazionale.",
     excerpt:
-      "Primo capitolo della collana scientifica in 12 parti firmata da Riccardo Di Maio (RDM, 2021): analisi su 6 anni di attività internazionale europea Rugby Sevens (2014–2020), oltre 100 match monitorati e circa 1.200 sequenze di gioco.",
-    authorName: "Riccardo Di Maio",
-    authorBrand: "RDM",
-    authorLogo: "/images/authors/logo-rdm.png",
-    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
-    originalYear: "2021",
-    datasetSummary:
-      "Dataset proprietario RDM: 6 anni di attività internazionale europea Rugby Sevens (2014–2020), oltre 100 match monitorati e circa 1.200 sequenze di gioco analizzate.",
-    publishedOnPlatformLabel:
-      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+      "Primo capitolo della collana scientifica in 10 parti di Riccardo Di Maio (RDM, 2021): basi del modello di prestazione, tempi di gara, Work : Rest e profilazione per avversario su oltre 100 match.",
     readTime: "10 min di lettura · 8 grafici interattivi",
-    tags: [
-      "Rugby Sevens",
-      "Modello di Prestazione",
-      "Sequenze di Gioco",
-      "Work : Rest",
-      "Dataset 2014–2020",
-    ],
+    chartCount: 8,
+    tags: ["Rugby Sevens", "Sequenze di Gioco", "Work : Rest", "Dataset 2014–2020"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-2-distanza",
+    chapterNumber: 2,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 2",
+    shortTitle: "Parte 2: La Distanza Percorsa",
+    title:
+      "Rugby Sevens — Parte 2: La Distanza Percorsa e la Relazione con Tempo, Ruoli e Sequenze",
+    subtitle:
+      "Volume totale e relativo al minuto (tempo totale vs effettivo), confronto Forwards vs Backs e tornei ufficiali, linearità individuale su 24 gare e indipendenza della distanza dall'alta intensità.",
+    excerpt:
+      "Secondo capitolo: la distanza come contenitore del lavoro di gara (1673 m medi, 177 m/min effettivi), correlazioni tempo-distanza, profili individuali su 24 partite e indipendenza da >20 W e >16 km/h.",
+    readTime: "11 min di lettura · 10 grafici interattivi",
+    chartCount: 10,
+    tags: ["Distanza", "m/min Effettivi", "Forwards vs Backs", "Correlazioni"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-3-potenza-metabolica",
+    chapterNumber: 3,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 3",
+    shortTitle: "Parte 3: La Potenza Metabolica",
+    title:
+      "Rugby Sevens — Parte 3: La Potenza Metabolica e l'Impatto delle Sequenze Lunghe",
+    subtitle:
+      "Fondamenti del modello di Di Prampero (2011), valori medi in partita, nel gioco effettivo e nel recupero, differenze tra ruoli, crollo lineare con l'accumulo di sequenze >40″ (R = -0,96) e andamento nei tornei.",
+    excerpt:
+      "Terzo capitolo: integrazione di velocità e accelerazioni tramite la Potenza Metabolica (10,5 W match, 17,3 W effettivi), forte correlazione inversa con le sequenze prolungate e stabilità lungo i 6 match di torneo.",
+    readTime: "10 min di lettura · 8 grafici interattivi",
+    chartCount: 8,
+    tags: ["Potenza Metabolica", "Di Prampero", "Sequenze >40″", "Tornei 6 Match"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-4-accelerazioni-decelerazioni-intense",
+    chapterNumber: 4,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 4",
+    shortTitle: "Parte 4: Accelerazioni e Decelerazioni Intense",
+    title:
+      "Rugby Sevens — Parte 4: Accelerazioni e Decelerazioni Intense Dipendenti dalla Velocità",
+    subtitle:
+      "Superamento delle soglie assolute fisse (2,5 m/s²), soglie relative alla velocità istantanea (>50% e >75% max), profilazione individuale su 32 match e tenuta costante lungo 12 tornei internazionali.",
+    excerpt:
+      "Quarto capitolo: perché le soglie fisse sono metodologicamente errate, incidenza reale (27% Acc. Int. e 26% Dec. Int. nel gioco effettivo), forte impronta neuromuscolare individuale e stabilità su 12 tornei.",
+    readTime: "10 min di lettura · 7 grafici interattivi",
+    chartCount: 7,
+    tags: ["Accelerazioni Intense", "Decelerazioni", "Soglie >50% / >75%", "12 Tornei"],
   },
 ];
 
@@ -93,4 +155,18 @@ export function getResearchArticleBySlug(
   slug: string
 ): ResearchArticleMeta | undefined {
   return researchArticles.find((a) => a.slug === slug);
+}
+
+export function getAdjacentChapters(chapterNumber: number) {
+  const prev = RUGBY_7S_SERIES.find(
+    (c) => c.number === chapterNumber - 1 && c.status === "published" && c.slug
+  );
+  const next = RUGBY_7S_SERIES.find(
+    (c) => c.number === chapterNumber + 1 && c.status === "published" && c.slug
+  );
+  const nextUpcoming =
+    !next
+      ? RUGBY_7S_SERIES.find((c) => c.number === chapterNumber + 1)
+      : undefined;
+  return { prev, next, nextUpcoming };
 }

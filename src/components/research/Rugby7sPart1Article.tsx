@@ -1,6 +1,7 @@
 import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
+import { ResearchChapterNav } from "./ResearchChapterNav";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart1TotalTime,
@@ -45,14 +46,15 @@ export function Rugby7sPart1Article({ article }: Rugby7sPart1ArticleProps) {
               autonoma con una propria identità tecnico-tattica e fisiologica.
             </p>
             <p>
-              Nato storicamente a <strong>Melrose</strong>, in Scozia, il Rugby
-              Sevens ha compiuto il salto definitivo nella dimensione globale
-              con la nascita delle <strong>World Series nel 1999</strong>: una
-              formula dinamica e spettacolare articolata su due giornate di gara
-              in tappe distribuite in tutti i Continenti. Proprio la sua
-              struttura ha permesso l&apos;affermazione ad altissimo livello
-              anche di nazioni tradizionalmente emergenti nel rugby a 15, fino
-              al traguardo storico dell&apos;ingresso nel programma olimpico ai{" "}
+              La sua storia è antica (<strong>1883, Melrose, Scozia</strong>),
+              ma il Rugby Sevens ha compiuto il salto definitivo nella
+              dimensione globale con la nascita delle{" "}
+              <strong>World Series nel 1999</strong>: una formula dinamica e
+              spettacolare articolata su due giornate di gara in tappe
+              distribuite in tutti i Continenti. Proprio la sua struttura ha
+              permesso l&apos;affermazione ad altissimo livello anche di nazioni
+              tradizionalmente emergenti nel rugby a 15, fino al traguardo
+              storico dell&apos;ingresso nel programma olimpico ai{" "}
               <strong>Giochi di Rio 2016</strong>.
             </p>
             <p>
@@ -295,6 +297,9 @@ export function Rugby7sPart1Article({ article }: Rugby7sPart1ArticleProps) {
           <Chart8CriticalBandComparison />
         </section>
       </div>
+
+      {/* Chapter Prev / Next Navigation */}
+      <ResearchChapterNav currentChapter={article.chapterNumber} />
 
       {/* Author & Hosting Platform Attribution Footer */}
       <ResearchAuthorFooter article={article} />
