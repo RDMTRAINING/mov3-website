@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Mail,
   Instagram,
@@ -17,18 +18,37 @@ import {
 import { siteConfig } from "@/config/site";
 import { KineticBackground } from "@/components/ui/KineticBackground";
 
-const INTEREST_AREAS = [
-  "Atleta",
-  "Club o Federazione",
-  "Studio o Clinica",
-  "Formazione & Partnership",
+const INTEREST_OPTIONS = [
+  {
+    slug: "valutazione-funzionale",
+    label: "Valutazione Funzionale (Atleta / Team)",
+  },
+  {
+    slug: "partnership-studio",
+    label: "Partnership Studio Fisioterapico / Centro",
+  },
+  {
+    slug: "consulenza-analisi",
+    label: "Consulenza Analisi Dati & MOV3 Analytics",
+  },
+  {
+    slug: "iscrizione-corsi",
+    label: "Iscrizione Corsi MOV3 Academy",
+  },
+  {
+    slug: "ospita-corso",
+    label: "Ospita un Workshop nella tua Città",
+  },
 ] as const;
+
+type InterestLabel = (typeof INTEREST_OPTIONS)[number]["label"];
 
 type FormState = {
   name: string;
   email: string;
+  phone: string;
   organization: string;
-  interest: (typeof INTEREST_AREAS)[number];
+  interest: InterestLabel;
   message: string;
   gdprConsent: boolean;
   botcheck: boolean;
@@ -39,14 +59,16 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 const INITIAL_FORM: FormState = {
   name: "",
   email: "",
+  phone: "",
   organization: "",
-  interest: "Atleta",
+  interest: INTEREST_OPTIONS[0].label,
   message: "",
   gdprConsent: false,
   botcheck: false,
 };
 
 export function ContactSection() {
+  const searchParams = useSearchParams();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -55,6 +77,15 @@ export function ContactSection() {
     email: string;
     interest: string;
   } | null>(null);
+
+  useEffect(() => {
+    const tema = searchParams.get("tema");
+    if (!tema) return;
+    const match = INTEREST_OPTIONS.find((opt) => opt.slug === tema);
+    if (match) {
+      setForm((prev) => ({ ...prev, interest: match.label }));
+    }
+  }, [searchParams]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -99,8 +130,9 @@ export function ContactSection() {
           botcheck: "",
           Nome: form.name,
           Email: form.email,
+          Telefono: form.phone || "Non specificato",
           "Organizzazione / Ruolo": form.organization || "Non specificata",
-          "Area di Interesse": form.interest,
+          "Obiettivo / Area di Interesse": form.interest,
           Messaggio: form.message,
         }),
       });
@@ -385,56 +417,85 @@ export function ContactSection() {
                     </div>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-org"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600"
-                    >
-                      ORGANIZZAZIONE / RUOLO
-                    </label>
-                    <input
-                      id="contact-org"
-                      name="organization"
-                      type="text"
-                      disabled={status === "submitting"}
-                      value={form.organization}
-                      onChange={(e) =>
-                        setForm((prev) => ({
-                          ...prev,
-                          organization: e.target.value,
-                        }))
-                      }
-                      placeholder="Es. Preparatore Atletico, Club Serie A, Fisioterapista, Atleta"
-                      className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#185CFF] focus:outline-none focus:ring-2 focus:ring-[#185CFF]/15 disabled:bg-slate-50 disabled:text-slate-500"
-                    />
-                  </div>
-
-                  {/* Area of Interest Selector */}
+                  {/* Guided Objective Selector Pills ("Di cosa hai bisogno?") */}
                   <div>
                     <span className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600">
-                      AREA DI INTERESSE *
+                      DI COSA HAI BISOGNO? *
                     </span>
-                    <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {INTEREST_AREAS.map((area) => {
-                        const selected = form.interest === area;
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {INTEREST_OPTIONS.map((opt) => {
+                        const selected = form.interest === opt.label;
                         return (
                           <button
-                            key={area}
+                            key={opt.slug}
                             type="button"
                             disabled={status === "submitting"}
                             onClick={() =>
-                              setForm((prev) => ({ ...prev, interest: area }))
+                              setForm((prev) => ({
+                                ...prev,
+                                interest: opt.label,
+                              }))
                             }
-                            className={`rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold transition-all disabled:opacity-60 ${
+                            className={`rounded-full border px-3.5 py-2 text-left text-xs font-semibold transition-all disabled:opacity-60 ${
                               selected
-                                ? "border-[#185CFF] bg-[#185CFF]/10 text-[#185CFF]"
-                                : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                                ? "border-[#185CFF] bg-[#185CFF] text-white shadow-xs"
+                                : "border-slate-200 bg-white text-slate-700 hover:border-[#185CFF]/50 hover:text-[#185CFF]"
                             }`}
                           >
-                            {area}
+                            {opt.label}
                           </button>
                         );
                       })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-org"
+                        className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600"
+                      >
+                        ORGANIZZAZIONE / RUOLO
+                      </label>
+                      <input
+                        id="contact-org"
+                        name="organization"
+                        type="text"
+                        disabled={status === "submitting"}
+                        value={form.organization}
+                        onChange={(e) =>
+                          setForm((prev) => ({
+                            ...prev,
+                            organization: e.target.value,
+                          }))
+                        }
+                        placeholder="Es. Club, Studio Fisioterapico, Atleta"
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#185CFF] focus:outline-none focus:ring-2 focus:ring-[#185CFF]/15 disabled:bg-slate-50 disabled:text-slate-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600"
+                      >
+                        TELEFONO (OPZIONALE)
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        disabled={status === "submitting"}
+                        value={form.phone}
+                        onChange={(e) =>
+                          setForm((prev) => ({
+                            ...prev,
+                            phone: e.target.value,
+                          }))
+                        }
+                        placeholder="Es. +39 333 000 0000"
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#185CFF] focus:outline-none focus:ring-2 focus:ring-[#185CFF]/15 disabled:bg-slate-50 disabled:text-slate-500"
+                      />
                     </div>
                   </div>
 

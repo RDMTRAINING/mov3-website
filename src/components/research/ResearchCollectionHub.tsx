@@ -8,6 +8,7 @@ import {
   Clock,
   Database,
 } from "lucide-react";
+import { ResearchConsultingBridge } from "./ResearchConsultingBridge";
 import type {
   ResearchArticleMeta,
   ResearchCollection,
@@ -234,6 +235,8 @@ export function ResearchCollectionHub({
             </Link>
           ))}
         </div>
+
+        <ResearchConsultingBridge />
       </section>
     </div>
   );

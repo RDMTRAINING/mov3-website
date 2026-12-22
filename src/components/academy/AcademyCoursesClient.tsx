@@ -135,27 +135,34 @@ export function AcademyCoursesClient() {
           ))}
         </div>
 
-        {/* Custom Club Workshop Banner */}
+        {/* Dedicated Section: Ospita un Corso MOV3 nel tuo Centro / Club */}
         <div className="mt-14 rounded-2xl border border-white/10 bg-[#0B1528] p-7 text-white sm:p-9">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-semibold tracking-widest text-[#60A5FA]">
-                FORMAZIONE SU MISURA // CLUB, FEDERAZIONI &amp; ACADEMY
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E6FF00]">
+                NORD · CENTRO · SUD ITALIA // PARTNERSHIP FORMATIVE
               </p>
               <h3 className="mt-2 text-xl font-bold sm:text-2xl">
-                Vuoi organizzare un Workshop MOV3 presso la tua struttura?
+                Ospita un Corso MOV3 nel tuo Centro / Club
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                Progettiamo percorsi formativi pratici dedicati a preparatori
-                atletici, fisioterapisti e staff tecnici su pedane di forza,
-                sensoristica IMU/GPS e gestione oggettiva del carico.
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Collaboriamo con{" "}
+                <strong className="text-white">
+                  Circoli Tennis, Club Sportivi, Università e Centri
+                  Fisioterapici
+                </strong>{" "}
+                in tutta Italia per co-organizzare tappe formative ufficiali
+                MOV3 Academy (come{" "}
+                <em>Analisi del Carico Esterno nel Tennis</em> o{" "}
+                <em>Valutazione Funzionale &amp; Return-to-Play</em>) con
+                strumentazione live del nostro staff.
               </p>
             </div>
             <Link
-              href="/contatti"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#185CFF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1045D1]"
+              href="/contatti?tema=ospita-corso"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#185CFF] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1045D1]"
             >
-              Richiedi un Workshop
+              Candidati per Ospitare una Tappa
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

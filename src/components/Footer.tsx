@@ -45,10 +45,19 @@ export function Footer() {
                 {siteConfig.legalName}
               </p>
               <p className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3 w-3 text-[#185CFF]" />
-                {siteConfig.location}
+                <MapPin className="h-3 w-3 shrink-0 text-[#185CFF]" />
+                <span>Sede Legale: {siteConfig.location}</span>
               </p>
-              <p>C.F. e P.IVA {siteConfig.vatNumber}</p>
+              <p>P.IVA e C.F.: {siteConfig.vatNumber}</p>
+              <p>
+                PEC:{" "}
+                <a
+                  href={`mailto:${siteConfig.pec}`}
+                  className="text-slate-300 transition-colors hover:text-white"
+                >
+                  {siteConfig.pec}
+                </a>
+              </p>
             </div>
           </div>
 
@@ -124,22 +133,18 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <p>
-            © {year} {siteConfig.legalName} — Tutti i diritti riservati.
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 lg:flex-row lg:items-center">
+          <p className="leading-relaxed">
+            © {year} MOV3 Project S.r.l. — Tutti i diritti riservati. Tecnologie
+            e protocolli valutativi proprietari concessi in licenza a MOV3
+            Project S.r.l.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-5">
             <Link
               href={siteConfig.legalLinks.privacyPolicy}
-              className="transition-colors hover:text-white"
+              className="font-medium text-slate-300 transition-colors hover:text-white"
             >
-              Privacy Policy
-            </Link>
-            <Link
-              href={siteConfig.legalLinks.cookiePolicy}
-              className="transition-colors hover:text-white"
-            >
-              Cookie Policy
+              Privacy &amp; Cookie Policy
             </Link>
           </div>
         </div>

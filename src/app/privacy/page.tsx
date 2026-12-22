@@ -5,8 +5,8 @@ import { siteConfig } from "@/config/site";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR) — ${siteConfig.legalName}.`,
+  title: "Privacy & Cookie Policy",
+  description: `Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR) e Cookie Policy — ${siteConfig.legalName}.`,
   alternates: {
     canonical: "/privacy",
   },
@@ -46,10 +46,10 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Privacy Policy
+              Privacy &amp; Cookie Policy
             </h1>
             <p className="mt-2 font-mono text-xs text-slate-500">
-              Informativa sul trattamento dei dati personali ai sensi dell&apos;art. 13 del Regolamento (UE) 2016/679 (GDPR)
+              Informativa sul trattamento dei dati personali ai sensi dell&apos;art. 13 del Regolamento (UE) 2016/679 (GDPR) e informativa sui cookie tecnici
             </p>
 
             {/* Data Controller Box */}
@@ -64,7 +64,16 @@ export default function PrivacyPolicyPage() {
                 Sede Legale: {siteConfig.location}
               </p>
               <p className="text-sm text-slate-600">
-                C.F. / P.IVA: {siteConfig.vatNumber}
+                P.IVA e C.F.: {siteConfig.vatNumber}
+              </p>
+              <p className="text-sm text-slate-600">
+                PEC:{" "}
+                <a
+                  href={`mailto:${siteConfig.pec}`}
+                  className="font-medium text-[#185CFF] hover:underline"
+                >
+                  {siteConfig.pec}
+                </a>
               </p>
               <p className="text-sm text-slate-600">
                 Email:{" "}
@@ -97,7 +106,7 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5">
                   <li>
-                    Rispondere alle richieste di informazioni, consulenza tecnica, valutazione biomeccanica o partnership inviate dall&apos;utente (<strong>base giuridica:</strong> esecuzione di misure precontrattuali adottate su richiesta dell&apos;interessato, art. 6, par. 1, lett. b, GDPR).
+                    Rispondere alle richieste di informazioni, consulenza tecnica, valutazione biomeccanica, partnership o iscrizione ai corsi MOV3 Academy inviate dall&apos;utente (<strong>base giuridica:</strong> esecuzione di misure precontrattuali adottate su richiesta dell&apos;interessato, art. 6, par. 1, lett. b, GDPR).
                   </li>
                   <li>
                     Adempiere ad eventuali obblighi di legge, regolamentari o amministrativi applicabili al Titolare (<strong>base giuridica:</strong> adempimento di un obbligo legale, art. 6, par. 1, lett. c, GDPR).
@@ -125,7 +134,14 @@ export default function PrivacyPolicyPage() {
                   Ai sensi degli articoli 15–22 del Regolamento (UE) 2016/679, l&apos;interessato ha il diritto di ottenere dal Titolare l&apos;accesso ai propri dati personali, la rettifica, la cancellazione (&ldquo;diritto all&apos;oblio&rdquo;), la limitazione del trattamento, la portabilità dei dati e di opporsi al trattamento, nonché di proporre reclamo all&apos;Autorità Garante per la protezione dei dati personali.
                 </p>
                 <p className="mt-2">
-                  Per esercitare i propri diritti è possibile scrivere in qualsiasi momento a{" "}
+                  Per esercitare i propri diritti è possibile scrivere in qualsiasi momento via PEC a{" "}
+                  <a
+                    href={`mailto:${siteConfig.pec}`}
+                    className="font-medium text-[#185CFF] hover:underline"
+                  >
+                    {siteConfig.pec}
+                  </a>{" "}
+                  oppure via email a{" "}
                   <a
                     href={`mailto:${siteConfig.email}`}
                     className="font-medium text-[#185CFF] hover:underline"
@@ -133,6 +149,18 @@ export default function PrivacyPolicyPage() {
                     {siteConfig.email}
                   </a>
                   .
+                </p>
+              </section>
+
+              <section>
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-900">
+                  06 // Cookie Policy (Esclusivamente Cookie Tecnici)
+                </h2>
+                <p className="mt-2">
+                  Il presente sito utilizza <strong>esclusivamente cookie tecnici strettamente necessari</strong> al corretto funzionamento e alla sicurezza dell&apos;infrastruttura web (es. bilanciamento, caching edge e protezione anti-abuso).
+                </p>
+                <p className="mt-2">
+                  Non vengono installati cookie di profilazione pubblicitaria, pixel di tracciamento marketing o cookie analitici invasivi di terze parti. Ai sensi delle Linee Guida del Garante Privacy, per i soli cookie tecnici strettamente necessari non è richiesto il consenso preliminare né alcun banner/cookie-wall invasivo.
                 </p>
               </section>
             </div>

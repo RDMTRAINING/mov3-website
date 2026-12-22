@@ -39,18 +39,24 @@ export function HomeEcosystemPreview() {
             </div>
 
             <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              Piattaforma Cloud M0V3 Analytics &amp; Protocolli Verticali sul
-              Campo
+              Piattaforme Proprietarie Interne &amp; Deliverable Certificati
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Uniamo la web-app proprietaria{" "}
-              <strong className="text-white">M0V3 Analytics</strong> (7
-              macro-aree, approccio IMU-First Outdoor/Indoor, auditing M0V3
-              Sentinel) al{" "}
-              <strong className="text-white">Laboratorio Mobile M0V3</strong>{" "}
-              con strumentazione VALD, Synapse, IMU 1000 Hz e GPS 50 Hz per
-              operare
-              direttamente presso club, federazioni e academy.
+              <strong className="text-white">MOV3 Assessment</strong> e{" "}
+              <strong className="text-white">GyMov3</strong> sono piattaforme
+              software proprietarie interne (sviluppate da Riccardo Di Maio e
+              concesse in licenza a MOV3 Project S.r.l.) impiegate dal nostro
+              staff — non app self-service in abbonamento. Il cliente riceve{" "}
+              <strong className="text-white">
+                Dossier Clinico-Funzionali PDF certificati
+              </strong>{" "}
+              (fino a 58 pagine validate <em>Human-in-the-Loop</em>) e{" "}
+              <strong className="text-white">
+                Programmi Individualizzati PDF
+              </strong>
+              , mentre{" "}
+              <strong className="text-white">MOV3 Analytics</strong> è il
+              Portale Web riservato ad Atleti, Staff e Club seguiti da MOV3.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -85,19 +91,20 @@ export function HomeEcosystemPreview() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] font-semibold tracking-wider text-[#60A5FA]">
-                  CLOUD PLATFORM
+                  PORTALE AREA CLIENTI
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-300">
                   <CheckCircle2 className="h-3 w-3" />
-                  VERIFIED
+                  RISERVATO
                 </span>
               </div>
               <h3 className="mt-3 text-base font-bold text-white">
-                M0V3 Analytics
+                MOV3 Analytics
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                7 macro-aree: Web-App Atleta, Batteria LSI 0–100%, EWMA 28gg,
-                Readiness, Clinica RTP (Tetto 70%), GYM 70/30 e M0V3 Sentinel.
+                Portale Web di telemetria e carico esterno riservato ad Atleti,
+                Staff e Club seguiti da MOV3: LSI 0–100%, EWMA 28gg, Readiness,
+                Clinica RTP e M0V3 Sentinel.
               </p>
             </motion.div>
 
@@ -110,18 +117,17 @@ export function HomeEcosystemPreview() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] font-semibold tracking-wider text-[#60A5FA]">
-                  VERTICALE MOBILE
+                  SOFTWARE INTERNI → PDF
                 </span>
                 <Layers className="h-4 w-4 text-[#60A5FA]" />
               </div>
               <h3 className="mt-3 text-base font-bold text-white">
-                Laboratorio Mobile M0V3
+                MOV3 Assessment &amp; GyMov3
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                10 moduli integrati e +90 parametri con hardware VALD, Synapse e
-                IMU 1000 Hz + GPS 50 Hz. Dal protocollo M0V3 Tennis Assessment
-                agli sport di
-                squadra.
+                Piattaforme interne di elaborazione biomeccanica e S&amp;C: il
+                cliente riceve Dossier Clinico-Funzionali PDF fino a 58 pagine
+                validate Human-in-the-Loop e Programmi Individualizzati PDF.
               </p>
             </motion.div>
           </div>

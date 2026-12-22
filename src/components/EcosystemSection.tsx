@@ -158,10 +158,54 @@ export function EcosystemSection() {
             Metodo &amp; Ecosistema Proprietario
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Una pipeline scientifica riproducibile supportata dalla piattaforma
-            cloud <strong>M0V3 Analytics</strong> e da protocolli verticali
-            strumentali progettati per operare direttamente sul campo.
+            Una pipeline scientifica riproducibile basata su piattaforme
+            proprietarie interne e sul portale clienti{" "}
+            <strong>MOV3 Analytics</strong>, progettata per operare direttamente
+            sul campo e consegnare report clinico-funzionali certificati.
           </p>
+        </div>
+
+        {/* Operating Model Clarification Box (No Public SaaS Ambiguity) */}
+        <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[#185CFF]/25 bg-[#0B1528] p-5 text-white shadow-md md:grid-cols-2 sm:p-6">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E6FF00]">
+              SOFTWARE PROPRIETARI INTERNI → DELIVERABLE PDF
+            </p>
+            <h3 className="mt-1.5 text-sm font-bold text-white sm:text-base">
+              MOV3 Assessment &amp; GyMov3 (Non SaaS self-service)
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              Piattaforme software proprietarie interne — sviluppate da Riccardo
+              Di Maio e concesse in licenza d&apos;uso a MOV3 Project S.r.l. —
+              impiegate dallo staff MOV3 per l&apos;elaborazione multi-sensore e
+              S&amp;C. Il cliente (atleta, club o studio partner) riceve{" "}
+              <strong className="text-white">
+                Dossier Clinico-Funzionali PDF certificati
+              </strong>{" "}
+              (fino a 58 pagine validate <em>Human-in-the-Loop</em>) e{" "}
+              <strong className="text-white">
+                Programmi Individualizzati PDF
+              </strong>
+              .
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#60A5FA]">
+              PORTALE WEB RISERVATO // AREA CLIENTI
+            </p>
+            <h3 className="mt-1.5 text-sm font-bold text-white sm:text-base">
+              MOV3 Analytics — Telemetria &amp; Carico Esterno
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              Portale web di monitoraggio longitudinale riservato ad{" "}
+              <strong className="text-white">
+                Atleti, Staff e Club seguiti da MOV3
+              </strong>
+              : integra carichi esterni IMU/GPS, Readiness quotidiana, Batteria
+              LSI 0–100%, Base Cronica EWMA 28gg e auditing automatico M0V3
+              Sentinel.
+            </p>
+          </div>
         </div>
 
         {/* 3-Step Rigorous Operational Pipeline */}

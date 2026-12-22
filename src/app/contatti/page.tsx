@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { StickyPageHeader } from "@/components/layout/StickyPageHeader";
@@ -26,7 +27,15 @@ export default function ContattiPage() {
           orbVariant="contatti"
         />
         <TeamSection />
-        <ContactSection />
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-4 py-16 font-mono text-xs text-slate-500 sm:px-6 lg:px-8">
+              Caricamento modulo di contatto...
+            </div>
+          }
+        >
+          <ContactSection />
+        </Suspense>
       </main>
       <Footer />
     </div>

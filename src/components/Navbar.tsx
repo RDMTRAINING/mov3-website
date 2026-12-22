@@ -64,13 +64,17 @@ export function Navbar() {
             href={siteConfig.mov3AnalyticsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-mono text-xs font-medium text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-[#185CFF]/40 hover:bg-slate-50 hover:text-[#185CFF]"
+            title="Portale Web di Telemetria & Carico Esterno — Area Clienti riservata ad Atleti, Staff e Club seguiti da MOV3"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs font-medium text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-[#185CFF]/40 hover:bg-slate-50 hover:text-[#185CFF]"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#185CFF] opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#185CFF]" />
             </span>
-            M0V3 Analytics
+            <span>MOV3 Analytics</span>
+            <span className="rounded bg-[#185CFF]/10 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#185CFF]">
+              Area Clienti
+            </span>
             <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
           </a>
 
@@ -132,7 +136,10 @@ export function Navbar() {
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-xs font-medium text-slate-800 transition-colors hover:border-[#185CFF]/40 hover:text-[#185CFF]"
                 >
                   <span className="h-2 w-2 rounded-full bg-[#185CFF]" />
-                  M0V3 Analytics
+                  <span>MOV3 Analytics</span>
+                  <span className="rounded bg-[#185CFF]/10 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#185CFF]">
+                    Area Clienti
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
 

@@ -1,8 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { HomeAudiencePathways } from "@/components/HomeAudiencePathways";
 import { HomeMetricsBand } from "@/components/HomeMetricsBand";
 import { CorePillarsSection } from "@/components/CorePillarsSection";
 import { HomeEcosystemPreview } from "@/components/HomeEcosystemPreview";
+import { HomeTechnicalDirection } from "@/components/HomeTechnicalDirection";
 import { HomeLatestUpdates } from "@/components/HomeLatestUpdates";
 import { Footer } from "@/components/Footer";
 
@@ -12,9 +14,11 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <HomeAudiencePathways />
         <HomeMetricsBand />
         <CorePillarsSection />
         <HomeEcosystemPreview />
+        <HomeTechnicalDirection />
         <HomeLatestUpdates />
       </main>
       <Footer />

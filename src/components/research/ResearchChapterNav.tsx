@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import { getAdjacentChapters } from "@/data/researchArticles";
+import { ResearchConsultingBridge } from "./ResearchConsultingBridge";
 
 interface ResearchChapterNavProps {
   currentChapter: number;
@@ -12,6 +13,7 @@ export function ResearchChapterNav({
   const { prev, next, nextUpcoming } = getAdjacentChapters(currentChapter);
 
   return (
+    <>
     <div className="mt-10 grid grid-cols-1 gap-4 border-t border-slate-200 pt-8 sm:grid-cols-2">
       {/* Previous Chapter */}
       <div>
@@ -85,5 +87,7 @@ export function ResearchChapterNav({
         )}
       </div>
     </div>
+    <ResearchConsultingBridge />
+    </>
   );
 }
