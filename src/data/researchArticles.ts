@@ -40,8 +40,18 @@ export const RUGBY_7S_SERIES: SeriesChapter[] = [
     slug: "rugby-sevens-modello-di-prestazione-parte-4-accelerazioni-decelerazioni-intense",
     status: "published",
   },
-  { number: 5, title: "Velocità", status: "upcoming" },
-  { number: 6, title: "Azioni Intense", status: "upcoming" },
+  {
+    number: 5,
+    title: "Velocità",
+    slug: "rugby-sevens-modello-di-prestazione-parte-5-velocita",
+    status: "published",
+  },
+  {
+    number: 6,
+    title: "Azioni Intense",
+    slug: "rugby-sevens-modello-di-prestazione-parte-6-azioni-intense",
+    status: "published",
+  },
   { number: 7, title: "Recupero", status: "upcoming" },
   { number: 8, title: "Cambi di direzione", status: "upcoming" },
   { number: 9, title: "Possesso e risultato", status: "upcoming" },
@@ -148,6 +158,38 @@ export const researchArticles: ResearchArticleMeta[] = [
     readTime: "10 min di lettura · 7 grafici interattivi",
     chartCount: 7,
     tags: ["Accelerazioni Intense", "Decelerazioni", "Soglie >50% / >75%", "12 Tornei"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-5-velocita",
+    chapterNumber: 5,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 5",
+    shortTitle: "Parte 5: Analisi della Velocità",
+    title:
+      "Rugby Sevens — Parte 5: Analisi della Velocità, Soglie di High Speed Running e Picchi di Sprint",
+    subtitle:
+      "Tempo e distanza nelle 6 zone di velocità, densità sopra 16 e 20 km/h, distribuzione su 634 rilevazioni, profilazione di 12 giocatori, incrocio con accelerazioni/potenza e picchi >28 e >30 km/h.",
+    excerpt:
+      "Quinto capitolo: 6 fasce di velocità tra tempo e metri, correlazione forte tra >16 e >20 km/h (R = 0,80), distribuzione su 634 rilevazioni, cosa definisce davvero uno sprint e picchi massimi >28 e >30 km/h.",
+    readTime: "13 min di lettura · 13 grafici interattivi",
+    chartCount: 13,
+    tags: ["Velocità", "High Speed Running", "Picchi >30 km/h", "634 Rilevazioni"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-6-azioni-intense",
+    chapterNumber: 6,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 6",
+    shortTitle: "Parte 6: Azioni Intense",
+    title:
+      "Rugby Sevens — Parte 6: Azioni Intense (>20 W e >35 W), Profili per Ruolo e Reiterazioni Metaboliche",
+    subtitle:
+      "Volume, densità e durata delle azioni >20 W e >35 W, peso dell'alta velocità (51%), dashboard multiparametrica di 12 giocatori per ruolo, reiterazioni con recupero <5″ e bilancio energetico in Joule.",
+    excerpt:
+      "Sesto capitolo: 44 azioni intense a partita (~6/min), 82% tra 20–35 W e 18% >35 W, profili di 12 giocatori per ruolo specifico, reiterazioni senza recupero (51%) e modello energetico completo in Joule.",
+    readTime: "14 min di lettura · 12 visualizzazioni & tabelle",
+    chartCount: 12,
+    tags: ["Azioni Intense >20 W", "Soglia >35 W", "Reiterazioni <5″", "Bilancio Joule"],
   },
 ];
 

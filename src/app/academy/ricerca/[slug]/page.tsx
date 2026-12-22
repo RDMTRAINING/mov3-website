@@ -11,6 +11,8 @@ import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
 import { Rugby7sPart3Article } from "@/components/research/Rugby7sPart3Article";
 import { Rugby7sPart4Article } from "@/components/research/Rugby7sPart4Article";
+import { Rugby7sPart5Article } from "@/components/research/Rugby7sPart5Article";
+import { Rugby7sPart6Article } from "@/components/research/Rugby7sPart6Article";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -70,6 +72,12 @@ export default async function AcademyResearchArticlePage({
         )}
         {article.chapterNumber === 4 && (
           <Rugby7sPart4Article article={article} />
+        )}
+        {article.chapterNumber === 5 && (
+          <Rugby7sPart5Article article={article} />
+        )}
+        {article.chapterNumber === 6 && (
+          <Rugby7sPart6Article article={article} />
         )}
       </main>
       <Footer />
