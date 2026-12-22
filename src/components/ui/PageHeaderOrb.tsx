@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { Mov3Logo } from "./Mov3Logo";
 
 export type PageHeaderOrbVariant =
   | "home"
@@ -448,21 +449,24 @@ export function PageHeaderOrb({
       )}
 
       <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-        <div
-          className={`flex items-center justify-center overflow-hidden rounded-full bg-[#0B1528] ${
+        <Mov3Logo
+          alt=""
+          compactHat={isSmall}
+          className={
             isSmall
-              ? "h-5 w-5 ring-1 ring-[#185CFF]/70 shadow-[0_0_10px_rgba(24,92,255,0.5)]"
+              ? "h-5 w-5"
               : variant === "news" || variant === "contatti"
-                ? "h-16 w-16 ring-2 ring-[#185CFF]/60 shadow-[0_0_24px_rgba(24,92,255,0.45)] md:h-20 md:w-20"
-                : "h-12 w-12 ring-2 ring-[#185CFF]/60 shadow-[0_0_20px_rgba(24,92,255,0.45)] md:h-14 md:w-14"
-          }`}
-        >
-          <img
-            src="/images/logo-circle.svg"
-            alt=""
-            className="block h-full w-full scale-[1.01] object-cover"
-          />
-        </div>
+                ? "h-16 w-16 md:h-20 md:w-20"
+                : "h-12 w-12 md:h-14 md:w-14"
+          }
+          ringClassName={
+            isSmall
+              ? "bg-[#0B1528] ring-1 ring-[#185CFF]/70 shadow-[0_0_10px_rgba(24,92,255,0.5)]"
+              : variant === "news" || variant === "contatti"
+                ? "bg-[#0B1528] ring-2 ring-[#185CFF]/60 shadow-[0_0_24px_rgba(24,92,255,0.45)]"
+                : "bg-[#0B1528] ring-2 ring-[#185CFF]/60 shadow-[0_0_20px_rgba(24,92,255,0.45)]"
+          }
+        />
       </div>
 
       {/* Compact Monospace Status Micro-Badge (hidden in miniature `sm` mode for razor-sharp clarity) */}

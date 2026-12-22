@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 export interface ResearchCardProps {
   categoryBadge: string;
@@ -92,11 +93,7 @@ export function ResearchCard({
           </div>
         ) : (
           <div className="flex min-w-0 items-center gap-2">
-            <img
-              src="/images/logo-circle.svg"
-              alt="MOV3"
-              className="h-7 w-7 shrink-0 rounded-full object-cover"
-            />
+            <Mov3Logo alt="MOV3" compactHat className="h-7 w-7" />
             <div className="min-w-0 leading-tight">
               <p className="truncate text-[11px] font-bold text-slate-900">
                 {attribution.authorLine}

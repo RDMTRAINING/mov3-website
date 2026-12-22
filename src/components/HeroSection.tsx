@@ -14,6 +14,7 @@ import { siteConfig } from "@/config/site";
 import { HeroEcosystemVisual } from "./HeroEcosystemVisual";
 import { KineticBackground } from "./ui/KineticBackground";
 import { PageHeaderOrb } from "./ui/PageHeaderOrb";
+import { Mov3Logo } from "./ui/Mov3Logo";
 
 const TARGET_AUDIENCES = [
   "Atleti Professionisti & Élite",
@@ -67,15 +68,13 @@ export function HeroSection() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="flex justify-center lg:justify-start"
+              className="flex justify-center pt-5 lg:justify-start lg:pt-2"
             >
-              <div className="h-[240px] w-[240px] shrink-0 overflow-hidden rounded-full ring-4 ring-[#E6FF00] shadow-[0_0_36px_rgba(230,255,0,0.95),0_0_75px_rgba(223,255,0,0.55)] md:h-[280px] md:w-[280px] lg:h-[300px] lg:w-[300px] xl:h-[340px] xl:w-[340px] 2xl:h-[370px] 2xl:w-[370px]">
-                <img
-                  src="/images/logo-circle.svg"
-                  alt="MOV3 Emblem"
-                  className="block h-full w-full scale-[1.01] object-cover"
-                />
-              </div>
+              <Mov3Logo
+                alt="MOV3 Emblem"
+                className="h-[240px] w-[240px] md:h-[280px] md:w-[280px] lg:h-[300px] lg:w-[300px] xl:h-[340px] xl:w-[340px] 2xl:h-[370px] 2xl:w-[370px]"
+                ringClassName="ring-4 ring-[#E6FF00] shadow-[0_0_36px_rgba(230,255,0,0.95),0_0_75px_rgba(223,255,0,0.55)]"
+              />
             </motion.div>
 
             {/* Center Column: Official Positioning & Actions */}
@@ -189,15 +188,14 @@ export function HeroSection() {
             className="fixed top-[72px] right-0 left-0 z-30 h-14 border-b border-white/20 bg-[#185CFF]/95 shadow-lg backdrop-blur-md md:h-16"
           >
             <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-              {/* Left: Miniature Flush Fluo-Halo Round Logo (44x44) + Brand Subtitle */}
+              {/* Left: Miniature Flush Fluo-Halo Round Logo (40x40) + Brand Subtitle */}
               <div className="flex min-w-0 items-center gap-3">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-[#E6FF00] shadow-[0_0_14px_rgba(230,255,0,0.9)]">
-                  <img
-                    src="/images/logo-circle.svg"
-                    alt=""
-                    className="block h-full w-full scale-[1.01] object-cover"
-                  />
-                </div>
+                <Mov3Logo
+                  alt=""
+                  compactHat
+                  className="mt-1 h-10 w-10"
+                  ringClassName="ring-2 ring-[#E6FF00] shadow-[0_0_14px_rgba(230,255,0,0.9)]"
+                />
                 <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base md:text-lg">
                   MOV3 — Performance &amp; Data Intelligence
                 </span>

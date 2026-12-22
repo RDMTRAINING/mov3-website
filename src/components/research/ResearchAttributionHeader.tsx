@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, ChevronRight, Clock, Database } from "lucide-react";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 
 interface ResearchAttributionHeaderProps {
@@ -109,11 +110,7 @@ export function ResearchAttributionHeader({
                 PIATTAFORMA OSPITANTE
               </p>
               <div className="mt-2.5 flex items-center gap-2.5">
-                <img
-                  src="/images/logo-circle.svg"
-                  alt="MOV3"
-                  className="h-8 w-8 shrink-0 rounded-full object-cover"
-                />
+                <Mov3Logo alt="MOV3" compactHat className="h-8 w-8" />
                 <p className="text-xs font-semibold leading-snug text-slate-200">
                   {article.publishedOnPlatformLabel}
                 </p>

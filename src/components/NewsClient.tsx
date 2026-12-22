@@ -19,6 +19,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { newsItems, type NewsItem, type NewsTag } from "@/content/news";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 const TAG_FILTERS: Array<"Tutti" | NewsTag> = [
   "Tutti",
@@ -130,11 +131,7 @@ function NewsMediaSurface({
         <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#60A5FA]">
           {item.code} // {item.tag.toUpperCase()}
         </span>
-        <img
-          src="/images/logo-circle.svg"
-          alt="MOV3"
-          className="h-7 w-7 object-contain"
-        />
+        <Mov3Logo alt="MOV3" compactHat className="h-7 w-7" />
       </div>
       <div className="relative">
         <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">

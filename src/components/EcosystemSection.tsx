@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { KineticBackground } from "@/components/ui/KineticBackground";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 const WORKFLOW_STEPS = [
   {
@@ -317,11 +318,7 @@ export function EcosystemSection() {
                           PIATTAFORMA CLOUD · 7 MACRO-AREE
                         </span>
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-700">
-                          <img
-                            src="/images/logo-circle.svg"
-                            alt=""
-                            className="h-3.5 w-3.5 object-contain"
-                          />
+                          <Mov3Logo alt="" compactHat className="h-4 w-4" />
                           M0V3 VERIFIED DATA
                         </span>
                       </div>

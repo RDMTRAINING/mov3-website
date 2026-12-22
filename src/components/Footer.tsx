@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Instagram, Mail, FileText, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -24,11 +25,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3">
-              <img
-                src="/images/logo-circle.svg"
-                alt="MOV3 Emblem"
-                className="h-10 w-10 object-contain"
-              />
+              <Mov3Logo alt="MOV3 Emblem" className="h-10 w-10" />
               <img
                 src="/images/wordmark-black.png"
                 alt="MOV3"

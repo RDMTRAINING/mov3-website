@@ -8,6 +8,7 @@ import {
   type PageHeaderOrbVariant,
 } from "@/components/ui/PageHeaderOrb";
 import { KineticBackground } from "@/components/ui/KineticBackground";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 interface StickyPageHeaderProps {
   badge: string;
@@ -61,14 +62,12 @@ export function StickyPageHeader({
         <div className="relative mx-auto max-w-[1480px] px-4 py-12 sm:px-6 md:py-16 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[auto_1fr_auto] lg:gap-12">
             {/* Far Left Column: Large Flush Round MOV3 Emblem — Pixel-Identical Diameter to Right Orb */}
-            <div className="flex justify-center lg:justify-start">
-              <div className="h-[200px] w-[200px] shrink-0 overflow-hidden rounded-full ring-4 ring-[#E6FF00] shadow-[0_0_36px_rgba(230,255,0,0.95),0_0_75px_rgba(223,255,0,0.55)] md:h-[240px] md:w-[240px] lg:h-[270px] lg:w-[270px] xl:h-[300px] xl:w-[300px]">
-                <img
-                  src="/images/logo-circle.svg"
-                  alt="MOV3 Emblem"
-                  className="block h-full w-full scale-[1.01] object-cover"
-                />
-              </div>
+            <div className="flex justify-center pt-5 lg:justify-start lg:pt-2">
+              <Mov3Logo
+                alt="MOV3 Emblem"
+                className="h-[200px] w-[200px] md:h-[240px] md:w-[240px] lg:h-[270px] lg:w-[270px] xl:h-[300px] xl:w-[300px]"
+                ringClassName="ring-4 ring-[#E6FF00] shadow-[0_0_36px_rgba(230,255,0,0.95),0_0_75px_rgba(223,255,0,0.55)]"
+              />
             </div>
 
             {/* Center Column: Badge, H1, Subtitle & Optional Actions */}
@@ -114,15 +113,14 @@ export function StickyPageHeader({
             className="fixed top-[72px] right-0 left-0 z-30 h-14 border-b border-white/20 bg-[#185CFF]/95 shadow-lg backdrop-blur-md md:h-16"
           >
             <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-              {/* Left: Miniature Flush Fluo-Halo Round Logo (44x44) + Page Title */}
+              {/* Left: Miniature Flush Fluo-Halo Round Logo (40x40) + Page Title */}
               <div className="flex min-w-0 items-center gap-3">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-[#E6FF00] shadow-[0_0_14px_rgba(230,255,0,0.9)]">
-                  <img
-                    src="/images/logo-circle.svg"
-                    alt=""
-                    className="block h-full w-full scale-[1.01] object-cover"
-                  />
-                </div>
+                <Mov3Logo
+                  alt=""
+                  compactHat
+                  className="mt-1 h-10 w-10"
+                  ringClassName="ring-2 ring-[#E6FF00] shadow-[0_0_14px_rgba(230,255,0,0.9)]"
+                />
                 <span className="truncate text-base font-bold tracking-tight text-white md:text-lg">
                   {title}
                 </span>

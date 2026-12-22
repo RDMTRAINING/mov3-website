@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 export function HomeEcosystemPreview() {
   return (
@@ -30,11 +31,7 @@ export function HomeEcosystemPreview() {
             className="lg:col-span-6"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#60A5FA]">
-              <img
-                src="/images/logo-circle.svg"
-                alt=""
-                className="h-4 w-4 object-contain"
-              />
+              <Mov3Logo alt="" compactHat className="h-4 w-4" />
               02 // ECOSISTEMA &amp; LABORATORIO MOBILE
             </div>
 
