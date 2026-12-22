@@ -451,7 +451,7 @@ export function PageHeaderOrb({
       <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
         <Mov3Logo
           alt=""
-          compactHat={isSmall}
+          hideHat
           className={
             isSmall
               ? "h-5 w-5"
