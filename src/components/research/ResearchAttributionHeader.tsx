@@ -17,27 +17,31 @@ export function ResearchAttributionHeader({
       />
 
       <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
-        {/* Breadcrumb: Academy -> Monograph Hub -> Chapter */}
+        {/* Breadcrumb: Academy -> Ricerca & Metodo -> Rugby Sevens -> Parte X */}
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-slate-400"
         >
+          <Link href="/academy" className="transition-colors hover:text-white">
+            Academy
+          </Link>
+          <ChevronRight className="h-3 w-3 text-slate-500" />
           <Link
-            href="/academy#ricerca"
+            href="/academy/ricerca"
             className="transition-colors hover:text-white"
           >
-            Academy
+            Ricerca &amp; Metodo
           </Link>
           <ChevronRight className="h-3 w-3 text-slate-500" />
           <Link
             href={`/academy/ricerca/${article.collectionSlug}`}
             className="transition-colors hover:text-white"
           >
-            Rugby Sevens — Modello di Prestazione
+            Rugby Sevens
           </Link>
           <ChevronRight className="h-3 w-3 text-slate-500" />
           <span className="font-semibold text-white">
-            {article.shortTitle}
+            Parte {article.chapterNumber}
           </span>
         </nav>
 

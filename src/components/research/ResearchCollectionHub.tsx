@@ -39,31 +39,30 @@ export function ResearchCollectionHub({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-slate-400"
           >
-            <Link
-              href="/academy#ricerca"
-              className="transition-colors hover:text-white"
-            >
-              MOV3 Academy
+            <Link href="/academy" className="transition-colors hover:text-white">
+              Academy
             </Link>
             <ChevronRight className="h-3 w-3 text-slate-500" />
             <Link
-              href="/academy#ricerca"
+              href="/academy/ricerca"
               className="transition-colors hover:text-white"
             >
               Ricerca &amp; Metodo
             </Link>
             <ChevronRight className="h-3 w-3 text-slate-500" />
-            <span className="font-semibold text-white">{collection.title}</span>
+            <span className="font-semibold text-white">
+              {collection.shortTitle}
+            </span>
           </nav>
 
           {/* Back link & Badges */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <Link
-              href="/academy#ricerca"
+              href="/academy/ricerca"
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-[#185CFF] hover:bg-white/10 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Torna ad Academy
+              Torna a Ricerca &amp; Metodo
             </Link>
 
             <div className="flex flex-wrap items-center gap-2">
