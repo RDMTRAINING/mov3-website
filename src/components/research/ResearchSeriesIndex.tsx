@@ -50,7 +50,7 @@ export function ResearchSeriesIndex({
             return (
               <li key={chapter.number}>
                 <Link
-                  href={`/news/${chapter.slug}`}
+                  href={`/academy/ricerca/${chapter.slug}`}
                   className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#185CFF] hover:text-[#185CFF]"
                 >
                   <span className="font-mono text-[10px] text-[#185CFF]">

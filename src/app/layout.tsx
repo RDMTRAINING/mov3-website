@@ -42,11 +42,6 @@ export const metadata: Metadata = {
     "Fisioterapia Sportiva",
     "Preparazione Atletica",
   ],
-  icons: {
-    icon: [{ url: "/images/logo-circle.svg", type: "image/svg+xml" }],
-    shortcut: ["/images/logo-circle.svg"],
-    apple: [{ url: "/images/logo-circle.svg", type: "image/svg+xml" }],
-  },
   openGraph: {
     type: "website",
     locale: "it_IT",

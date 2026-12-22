@@ -31,7 +31,7 @@ export async function generateMetadata({
     title: article.title,
     description: article.excerpt,
     alternates: {
-      canonical: `/news/${article.slug}`,
+      canonical: `/academy/ricerca/${article.slug}`,
     },
     openGraph: {
       title: article.title,
@@ -41,7 +41,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function ResearchArticlePage({ params }: PageProps) {
+export default async function AcademyResearchArticlePage({
+  params,
+}: PageProps) {
   const { slug } = await params;
   const article = getResearchArticleBySlug(slug);
 

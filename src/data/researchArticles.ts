@@ -76,7 +76,8 @@ export const researchArticles: ResearchArticleMeta[] = [
     originalYear: "2021",
     datasetSummary:
       "Dataset proprietario RDM: 6 anni di attività internazionale europea Rugby Sevens (2014–2020), oltre 100 match monitorati e circa 1.200 sequenze di gioco analizzate.",
-    publishedOnPlatformLabel: "Pubblicato e reso disponibile su piattaforma MOV3",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
     readTime: "10 min di lettura · 8 grafici interattivi",
     tags: [
       "Rugby Sevens",
