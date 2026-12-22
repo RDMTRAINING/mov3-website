@@ -4,6 +4,7 @@ import { HomeAudiencePathways } from "@/components/HomeAudiencePathways";
 import { HomeMetricsBand } from "@/components/HomeMetricsBand";
 import { CorePillarsSection } from "@/components/CorePillarsSection";
 import { HomeEcosystemPreview } from "@/components/HomeEcosystemPreview";
+import { HomeDeliverablesPreview } from "@/components/HomeDeliverablesPreview";
 import { HomeTechnicalDirection } from "@/components/HomeTechnicalDirection";
 import { HomeLatestUpdates } from "@/components/HomeLatestUpdates";
 import { Footer } from "@/components/Footer";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <HomeMetricsBand />
         <CorePillarsSection />
         <HomeEcosystemPreview />
+        <HomeDeliverablesPreview />
         <HomeTechnicalDirection />
         <HomeLatestUpdates />
       </main>

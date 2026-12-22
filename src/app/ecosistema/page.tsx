@@ -4,6 +4,8 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/Navbar";
 import { StickyPageHeader } from "@/components/layout/StickyPageHeader";
 import { EcosystemSection } from "@/components/EcosystemSection";
+import { DeliverablesShowcase } from "@/components/DeliverablesShowcase";
+import { HardwareStackSection } from "@/components/HardwareStackSection";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -51,6 +53,8 @@ export default function EcosistemaPage() {
         />
 
         <EcosystemSection />
+        <DeliverablesShowcase />
+        <HardwareStackSection />
       </main>
       <Footer />
     </div>
