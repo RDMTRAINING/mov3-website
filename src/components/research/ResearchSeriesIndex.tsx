@@ -84,9 +84,9 @@ export function ResearchSeriesIndex({
         })}
       </ol>
       <p className="mt-3 font-mono text-[10.5px] text-slate-500">
-        Capitoli 1–{publishedCount} disponibili ora · I capitoli{" "}
-        {publishedCount + 1}–{RUGBY_7S_SERIES.length} saranno pubblicati in
-        sequenza nella libreria didattica MOV3 Academy.
+        {publishedCount >= RUGBY_7S_SERIES.length
+          ? `Opera completa (${publishedCount}/${RUGBY_7S_SERIES.length} capitoli disponibili) · Libreria didattica MOV3 Academy — Ricerca originale RDM (2021).`
+          : `Capitoli 1–${publishedCount} disponibili ora · I capitoli ${publishedCount + 1}–${RUGBY_7S_SERIES.length} saranno pubblicati in sequenza nella libreria didattica MOV3 Academy.`}
       </p>
     </nav>
   );

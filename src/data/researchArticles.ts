@@ -52,10 +52,30 @@ export const RUGBY_7S_SERIES: SeriesChapter[] = [
     slug: "rugby-sevens-modello-di-prestazione-parte-6-azioni-intense",
     status: "published",
   },
-  { number: 7, title: "Recupero", status: "upcoming" },
-  { number: 8, title: "Cambi di direzione", status: "upcoming" },
-  { number: 9, title: "Possesso e risultato", status: "upcoming" },
-  { number: 10, title: "Union vs Sevens & Conclusioni", status: "upcoming" },
+  {
+    number: 7,
+    title: "Recupero",
+    slug: "rugby-sevens-modello-di-prestazione-parte-7-recupero",
+    status: "published",
+  },
+  {
+    number: 8,
+    title: "Cambi di direzione",
+    slug: "rugby-sevens-modello-di-prestazione-parte-8-cambi-di-direzione",
+    status: "published",
+  },
+  {
+    number: 9,
+    title: "Possesso e risultato",
+    slug: "rugby-sevens-modello-di-prestazione-parte-9-possesso-e-risultato",
+    status: "published",
+  },
+  {
+    number: 10,
+    title: "Union vs Sevens & Conclusioni",
+    slug: "rugby-sevens-modello-di-prestazione-parte-10-union-vs-sevens-e-conclusioni",
+    status: "published",
+  },
 ];
 
 export interface ResearchArticleMeta {
@@ -190,6 +210,70 @@ export const researchArticles: ResearchArticleMeta[] = [
     readTime: "14 min di lettura · 12 visualizzazioni & tabelle",
     chartCount: 12,
     tags: ["Azioni Intense >20 W", "Soglia >35 W", "Reiterazioni <5″", "Bilancio Joule"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-7-recupero",
+    chapterNumber: 7,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 7",
+    shortTitle: "Parte 7: Analisi del Recupero",
+    title:
+      "Rugby Sevens — Parte 7: Analisi del Recupero, Fasce a Bassa Potenza e Dinamiche Intra-Gara",
+    subtitle:
+      "Distribuzione del rapporto Work : Rest (1 : 1,1), recuperi passivi 0–5 W >40″ (appena 5 per match), fasce <20 W sul tempo totale (794 s) e quota a bassa potenza nel gioco effettivo (295 s, 68%).",
+    excerpt:
+      "Settimo capitolo: anatomia del recupero metabolico sotto i 20 W, scarsità dei recuperi passivi lunghi (5 a gara), confronto tra no-play time (499 s) e bassa potenza intra-gara (68% del tempo effettivo).",
+    readTime: "7 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+    tags: ["Recupero", "Work : Rest", "Bassa Potenza <20 W", "Dinamiche Intra-Gara"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-8-cambi-di-direzione",
+    chapterNumber: 8,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 8",
+    shortTitle: "Parte 8: Cambi di Direzione",
+    title:
+      "Rugby Sevens — Parte 8: Cambi di Direzione, Carico Neuromuscolare e Specificità degli Angoli",
+    subtitle:
+      "Distinzione tra CoD >30° totali (237/match, 14/min) e CoD intensi >20 W (38/match, 1 ogni 12 s effettivi), con focus sugli angoli chiusi 135°–180° (solo 4 su 38, ~10%) e limiti delle shuttle run.",
+    excerpt:
+      "Ottavo capitolo: volume e densità neuromuscolare dei cambi di direzione (38 intensi/match, 1 ogni 12 s) e perché solo il 10% avviene tra 135° e 180°, rendendo insufficienti le sole navette a 180°.",
+    readTime: "6 min di lettura · 2 grafici interattivi",
+    chartCount: 2,
+    tags: ["Cambi di Direzione", "CoD >20 W", "Angoli 135°–180°", "Carico Neuromuscolare"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-9-possesso-e-risultato",
+    chapterNumber: 9,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 9",
+    shortTitle: "Parte 9: Possesso e Risultato",
+    title:
+      "Rugby Sevens — Parte 9: Possesso Palla, Risultato Sportivo e Indipendenza dell'Output GPS",
+    subtitle:
+      "90 tempi di gara e 532 possessi analizzati (Italia vs Avversari), relazione possesso-punti (R = 0,59 vs R = 0,10 diff. punti) e totale indipendenza di tutti i parametri GPS sia dal possesso sia dal risultato (R ≈ 0).",
+    excerpt:
+      "Nono capitolo: 532 possessi analizzati, possesso medio nelle vittorie (58%) vs sconfitte (35%) e dimostrazione empirica dell'assenza di correlazione (R ≈ 0) tra parametri GPS, possesso palla e risultato finale.",
+    readTime: "10 min di lettura · 6 pannelli & scatter",
+    chartCount: 6,
+    tags: ["Possesso Palla", "Match Analysis", "Indipendenza GPS", "90 Tempi"],
+  },
+  {
+    ...SHARED_META,
+    slug: "rugby-sevens-modello-di-prestazione-parte-10-union-vs-sevens-e-conclusioni",
+    chapterNumber: 10,
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — PARTE 10",
+    shortTitle: "Parte 10: Union vs Sevens & Conclusioni",
+    title:
+      "Rugby Sevens — Parte 10: Confronto con il Rugby a 15 (Union) e Sintesi Finale del Modello di Prestazione",
+    subtitle:
+      "Confronto diretto con il massimo campionato italiano di Rugby a 15 (+75% distanza in +12% tempo, +97% azioni >20 W, +283%/+367% densità alta velocità, 60 contatti/torneo) e Master Dashboard conclusiva dei 10 capitoli.",
+    excerpt:
+      "Decimo e ultimo capitolo: gap prestazionale tra Rugby Union e torneo Sevens su distanza, potenza metabolica, Work : Rest (1:2,8 vs 1:1,1), velocità (+367%) e contatti, più la sintesi operativa finale dell'opera.",
+    readTime: "13 min di lettura · 5 grafici + Master Dashboard",
+    chartCount: 5,
+    tags: ["Union vs Sevens", "Conclusioni Modello", "Master Dashboard", "Sintesi 10 Capitoli"],
   },
 ];
 

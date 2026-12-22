@@ -69,7 +69,20 @@ export function ResearchChapterNav({
               {nextUpcoming.number}. {nextUpcoming.title} (In arrivo)
             </p>
           </div>
-        ) : null}
+        ) : (
+          <Link
+            href="/academy#ricerca"
+            className="group flex h-full flex-col items-end justify-between rounded-xl border border-[#185CFF]/35 bg-[#185CFF]/[0.04] p-4 text-right transition-all hover:border-[#185CFF] hover:bg-[#185CFF]/[0.08]"
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#185CFF]">
+              Collana Completa (10/10)
+              <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+            <p className="mt-2 text-sm font-bold text-slate-900 group-hover:text-[#185CFF]">
+              Torna alla Libreria MOV3 Academy
+            </p>
+          </Link>
+        )}
       </div>
     </div>
   );
