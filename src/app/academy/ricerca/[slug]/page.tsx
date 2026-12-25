@@ -6,11 +6,14 @@ import {
   getCollectionArticles,
   getResearchArticleBySlug,
   getResearchCollectionBySlug,
+  getStandaloneResearchBySlug,
   researchArticles,
   researchCollections,
+  standaloneResearchArticles,
 } from "@/data/researchArticles";
 import { ResearchAttributionHeader } from "@/components/research/ResearchAttributionHeader";
 import { ResearchCollectionHub } from "@/components/research/ResearchCollectionHub";
+import { RpeIntraIndividualArticle } from "@/components/research/RpeIntraIndividualArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
 import { Rugby7sPart3Article } from "@/components/research/Rugby7sPart3Article";
@@ -30,6 +33,9 @@ export function generateStaticParams() {
   return [
     ...researchCollections.map((collection) => ({
       slug: collection.collectionSlug,
+    })),
+    ...standaloneResearchArticles.map((paper) => ({
+      slug: paper.slug,
     })),
     ...researchArticles.map((article) => ({
       slug: article.slug,
@@ -53,6 +59,22 @@ export async function generateMetadata({
       openGraph: {
         title: collection.title,
         description: collection.executiveSummary,
+        type: "article",
+      },
+    };
+  }
+
+  const standalone = getStandaloneResearchBySlug(slug);
+  if (standalone) {
+    return {
+      title: standalone.title,
+      description: standalone.subtitle,
+      alternates: {
+        canonical: `/academy/ricerca/${standalone.slug}`,
+      },
+      openGraph: {
+        title: standalone.title,
+        description: standalone.subtitle,
         type: "article",
       },
     };
@@ -89,6 +111,20 @@ export default async function AcademyResearchArticlePage({
         <Navbar />
         <main className="flex-1">
           <ResearchCollectionHub collection={collection} articles={articles} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const standalone = getStandaloneResearchBySlug(slug);
+  if (standalone) {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar />
+        <main className="flex-1">
+          <ResearchAttributionHeader standalone={standalone} />
+          <RpeIntraIndividualArticle paper={standalone} />
         </main>
         <Footer />
       </div>

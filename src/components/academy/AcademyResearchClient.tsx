@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { academyItems, type AcademyItem } from "@/content/academy";
-import { researchCollections } from "@/data/researchArticles";
+import {
+  researchCollections,
+  standaloneResearchArticles,
+} from "@/data/researchArticles";
 import { ResearchCard } from "@/components/research/ResearchCard";
 import { AcademyItemModal } from "./AcademyItemModal";
 
@@ -30,7 +33,10 @@ export function AcademyResearchClient() {
     }
   }
 
-  const totalStudies = researchCollections.length + researchWhitepapers.length;
+  const totalStudies =
+    researchCollections.length +
+    standaloneResearchArticles.length +
+    researchWhitepapers.length;
 
   return (
     <section className="relative bg-white py-14 sm:py-16">
@@ -73,6 +79,25 @@ export function AcademyResearchClient() {
               }}
               ctaLabel="Apri Studio"
               href={`/academy/ricerca/${study.collectionSlug}`}
+            />
+          ))}
+
+          {standaloneResearchArticles.map((paper) => (
+            <ResearchCard
+              key={paper.id}
+              categoryBadge={paper.categoryBadge}
+              formatLabel={paper.formatLabel}
+              title={paper.title}
+              abstract={paper.subtitle}
+              pills={paper.pills}
+              attribution={{
+                type: "rdm",
+                logoSrc: paper.authorLogo,
+                authorLine: `${paper.authorName} (${paper.authorBrand}, ${paper.originalYear})`,
+                hostedLine: `Ospitato su ${paper.hostedBy}`,
+              }}
+              ctaLabel="Apri Studio"
+              href={`/academy/ricerca/${paper.slug}`}
             />
           ))}
 

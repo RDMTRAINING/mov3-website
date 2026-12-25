@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import {
   researchArticles,
   researchCollections,
+  standaloneResearchArticles,
 } from "@/data/researchArticles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,5 +40,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticRoutes, ...collectionRoutes, ...chapterRoutes];
+  const standaloneRoutes: MetadataRoute.Sitemap =
+    standaloneResearchArticles.map((paper) => ({
+      url: `${baseUrl}/academy/ricerca/${paper.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    }));
+
+  return [
+    ...staticRoutes,
+    ...collectionRoutes,
+    ...standaloneRoutes,
+    ...chapterRoutes,
+  ];
 }

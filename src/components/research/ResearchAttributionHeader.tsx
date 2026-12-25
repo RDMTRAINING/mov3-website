@@ -1,15 +1,23 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, ChevronRight, Clock, Database } from "lucide-react";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
-import type { ResearchArticleMeta } from "@/data/researchArticles";
+import type {
+  ResearchArticleMeta,
+  StandaloneResearchArticle,
+} from "@/data/researchArticles";
 
 interface ResearchAttributionHeaderProps {
-  article: ResearchArticleMeta;
+  article?: ResearchArticleMeta;
+  standalone?: StandaloneResearchArticle;
 }
 
 export function ResearchAttributionHeader({
   article,
+  standalone,
 }: ResearchAttributionHeaderProps) {
+  const data = article ?? standalone;
+  if (!data) return null;
+  const isChapter = Boolean(article);
   return (
     <header className="relative overflow-hidden border-b border-white/10 bg-[#0B1528] text-white">
       <div
@@ -18,7 +26,7 @@ export function ResearchAttributionHeader({
       />
 
       <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
-        {/* Breadcrumb: Academy -> Ricerca & Metodo -> Rugby Sevens -> Parte X */}
+        {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-slate-400"
@@ -34,46 +42,59 @@ export function ResearchAttributionHeader({
             Ricerca &amp; Metodo
           </Link>
           <ChevronRight className="h-3 w-3 text-slate-500" />
-          <Link
-            href={`/academy/ricerca/${article.collectionSlug}`}
-            className="transition-colors hover:text-white"
-          >
-            Rugby Sevens
-          </Link>
-          <ChevronRight className="h-3 w-3 text-slate-500" />
-          <span className="font-semibold text-white">
-            Parte {article.chapterNumber}
-          </span>
+          {article ? (
+            <>
+              <Link
+                href={`/academy/ricerca/${article.collectionSlug}`}
+                className="transition-colors hover:text-white"
+              >
+                Rugby Sevens
+              </Link>
+              <ChevronRight className="h-3 w-3 text-slate-500" />
+              <span className="font-semibold text-white">
+                Parte {article.chapterNumber}
+              </span>
+            </>
+          ) : (
+            <span className="font-semibold text-white">
+              {standalone?.breadcrumbTitle}
+            </span>
+          )}
         </nav>
 
-        {/* Back link & Chapter Badge */}
+        {/* Back link & Badge */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={`/academy/ricerca/${article.collectionSlug}`}
+            href={
+              article
+                ? `/academy/ricerca/${article.collectionSlug}`
+                : "/academy/ricerca"
+            }
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-[#185CFF] hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Torna all&apos;Indice dello Studio
+            {isChapter ? "Torna all'Indice dello Studio" : "Torna a Ricerca & Metodo"}
           </Link>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6FF00]/40 bg-[#E6FF00]/10 px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider text-[#E6FF00]">
             <BookOpen className="h-3 w-3" />
-            {article.badge}
+            {data.badge}
           </span>
         </div>
 
-        {/* Series & Title */}
+        {/* Series / Category & Title */}
         <p className="mt-6 font-mono text-xs font-semibold tracking-wider text-[#60A5FA]">
-          {article.seriesTitle} · CAPITOLO {article.chapterNumber} DI{" "}
-          {article.totalChapters}
+          {article
+            ? `${article.seriesTitle} · CAPITOLO ${article.chapterNumber} DI ${article.totalChapters}`
+            : `${standalone?.categoryBadge} · ARTICOLO SCIENTIFICO`}
         </p>
 
         <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">
-          {article.title}
+          {data.title}
         </h1>
 
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-          {article.subtitle}
+          {data.subtitle}
         </p>
 
         {/* Clear Editorial Separation: Exclusive Research Authorship (RDM) vs Hosting Platform (MOV3) */}
@@ -82,7 +103,7 @@ export function ResearchAttributionHeader({
           <div className="flex flex-col gap-4 rounded-xl border border-white/15 bg-white/[0.05] p-4 sm:flex-row sm:items-center sm:p-5 lg:col-span-8">
             <div className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl bg-white p-2.5 shadow-sm">
               <img
-                src={article.authorLogo}
+                src={data.authorLogo}
                 alt="Logo RDM — Riccardo Di Maio"
                 className="h-full w-full object-contain"
               />
@@ -93,12 +114,12 @@ export function ResearchAttributionHeader({
                 PATERNITÀ ESCLUSIVA DELLA RICERCA
               </p>
               <p className="mt-1 text-sm font-bold text-white sm:text-base">
-                Ricerca e Studio originale di {article.authorName} (
-                {article.authorBrand}, {article.originalYear})
+                Ricerca e Studio originale di {data.authorName} (
+                {data.authorBrand}, {data.originalYear})
               </p>
               <p className="mt-1.5 flex items-start gap-1.5 text-xs leading-relaxed text-slate-300">
                 <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
-                <span>{article.datasetSummary}</span>
+                <span>{data.datasetSummary}</span>
               </p>
             </div>
           </div>
@@ -112,17 +133,17 @@ export function ResearchAttributionHeader({
               <div className="mt-2.5 flex items-center gap-2.5">
                 <Mov3Logo alt="MOV3" compactHat className="h-8 w-8" />
                 <p className="text-xs font-semibold leading-snug text-slate-200">
-                  {article.publishedOnPlatformLabel}
+                  {data.publishedOnPlatformLabel}
                 </p>
               </div>
               <p className="mt-2 text-[11px] text-slate-400">
-                ({article.authorRoleInMov3})
+                ({data.authorRoleInMov3})
               </p>
             </div>
 
             <div className="mt-3 flex items-center gap-1.5 border-t border-white/10 pt-2.5 font-mono text-[10.5px] text-slate-400">
               <Clock className="h-3 w-3 text-[#60A5FA]" />
-              <span>{article.readTime}</span>
+              <span>{data.readTime}</span>
             </div>
           </div>
         </div>

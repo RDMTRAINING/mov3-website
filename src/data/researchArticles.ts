@@ -371,6 +371,69 @@ export function getCollectionArticles(
     .filter((a): a is ResearchArticleMeta => Boolean(a));
 }
 
+export interface StandaloneResearchArticle {
+  id: string;
+  slug: string;
+  categoryBadge: string;
+  formatLabel: string;
+  badge: string;
+  breadcrumbTitle: string;
+  title: string;
+  subtitle: string;
+  excerpt: string;
+  authorName: string;
+  authorBrand: string;
+  authorLogo: string;
+  authorRoleInMov3: string;
+  originalYear: string;
+  hostedBy: string;
+  publishedOnPlatformLabel: string;
+  datasetSummary: string;
+  pills: string[];
+  readTime: string;
+  chartCount: number;
+}
+
+export const standaloneResearchArticles: StandaloneResearchArticle[] = [
+  {
+    id: "rdm-rpe-intra-individuale-2021",
+    slug: "rpe-carico-esterno-analisi-individuale-sport-di-squadra",
+    categoryBadge: "SPORT DI SQUADRA // METODOLOGIA",
+    formatLabel: "Articolo Scientifico",
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — ARTICOLO SCIENTIFICO",
+    breadcrumbTitle: "RPE & Analisi Intra-Individuale",
+    title:
+      "Oltre la Media di Squadra: Perché l'RPE Funziona Solo su Base Intra-Individuale",
+    subtitle:
+      "Analisi empirica su 87 rilevazioni GPS e percezione dello sforzo (CR-10): bias di ancoraggio soggettivo, fallimento delle correlazioni di gruppo e profilazione della sensibilità individuale agli stimoli meccanici.",
+    excerpt:
+      "Dimostrazione empirica su 87 osservazioni GPS+RPE in 24 sessioni collettive: perché la media RPE di squadra cancella segnali opposti (r = 0,09) e come lo Z-Score intra-individuale restituisce pieno valore diagnostico.",
+    authorName: "Riccardo Di Maio",
+    authorBrand: "RDM",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+    originalYear: "2021",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+    datasetSummary:
+      "Dataset proprietario RDM: 87 rilevazioni individuali accoppiate (GPS + RPE CR-10) su 24 sessioni di allenamento collettivo (35–93 min) e 25 atleti di sport di squadra ad alta intensità intermittente.",
+    pills: [
+      "87 Osservazioni GPS+RPE",
+      "24 Sessioni",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "11 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+];
+
+export function getStandaloneResearchBySlug(
+  slug: string
+): StandaloneResearchArticle | undefined {
+  return standaloneResearchArticles.find((a) => a.slug === slug);
+}
+
 export function getResearchArticleBySlug(
   slug: string
 ): ResearchArticleMeta | undefined {
