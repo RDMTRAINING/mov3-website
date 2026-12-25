@@ -63,25 +63,6 @@ export function AcademyResearchClient() {
 
         {/* Uniform 3-Column Standard Card Grid for ALL studies & technical articles */}
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {researchCollections.map((study) => (
-            <ResearchCard
-              key={study.id}
-              categoryBadge={study.sportCategory}
-              formatLabel={`${study.chapterSlugs.length} Capitoli`}
-              title={study.title}
-              abstract={study.executiveSummary}
-              pills={["2014–2020", ">100 Match", "Grafici Interattivi"]}
-              attribution={{
-                type: "rdm",
-                logoSrc: study.authorLogo,
-                authorLine: `${study.authorName} (${study.authorBrand}, ${study.year})`,
-                hostedLine: `Ospitato su ${study.hostedBy}`,
-              }}
-              ctaLabel="Apri Studio"
-              href={`/academy/ricerca/${study.collectionSlug}`}
-            />
-          ))}
-
           {standaloneResearchArticles.map((paper) => {
             const isMov3 = paper.brand === "MOV3";
             return (
@@ -128,6 +109,25 @@ export function AcademyResearchClient() {
               }}
               ctaLabel="Apri Studio"
               onClick={() => setSelectedItem(item)}
+            />
+          ))}
+
+          {researchCollections.map((study) => (
+            <ResearchCard
+              key={study.id}
+              categoryBadge={study.sportCategory}
+              formatLabel={`${study.chapterSlugs.length} Capitoli`}
+              title={study.title}
+              abstract={study.executiveSummary}
+              pills={["2014–2020", ">100 Match", "Grafici Interattivi"]}
+              attribution={{
+                type: "rdm",
+                logoSrc: study.authorLogo,
+                authorLine: `${study.authorName} (${study.authorBrand}, ${study.year})`,
+                hostedLine: `Ospitato su ${study.hostedBy}`,
+              }}
+              ctaLabel="Apri Studio"
+              href={`/academy/ricerca/${study.collectionSlug}`}
             />
           ))}
         </div>

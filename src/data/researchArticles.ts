@@ -397,6 +397,39 @@ export interface StandaloneResearchArticle {
 
 export const standaloneResearchArticles: StandaloneResearchArticle[] = [
   {
+    id: "rdm-tennis-atp-superfici-2026",
+    slug: "tennis-atp-firma-biomeccanica-superfici-cemento-terra-erba",
+    brand: "MOV3",
+    categoryBadge: "TENNIS ATP // GPS & TELEMETRIA IMU 3D",
+    formatLabel: "Ricerca MOV3",
+    badge: "RICERCA MOV3 // PERFORMANCE LAB — 2026",
+    breadcrumbTitle: "Superfici nel Tennis ATP",
+    title:
+      "Cemento, Terra Rossa ed Erba nel Tennis ATP: La Firma Biomeccanica delle Superfici tra GPS e IMU 3D",
+    subtitle:
+      "Caso studio longitudinale su 62 match ufficiali nel circuito ATP: come l'attrito del terreno e la durata degli scambi rimodulano densità metabolica, impatti eccentrici >1,5 g e volumi cumulativi lasciando invariate le costanti strutturali del gioco.",
+    excerpt:
+      "Caso studio longitudinale su 62 match ufficiali ATP (35 Hard, 20 Clay, 7 Grass Slam) con GPS + IMU 3D: densità metabolica max su Terra (5,08 m/min HML), picco meccanico >1,5 g su Cemento (25,4% TL High), volumi max su Erba (3.676 AU) e le 2 invarianti competitive.",
+    authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
+    authorBrand: "MOV3",
+    authorLogo: "/images/logo-circle.svg",
+    authorRoleInMov3:
+      "Direzione Scientifica & Performance Lab — MOV3 Project S.r.l.",
+    originalYear: "2026",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
+    datasetSummary:
+      "Dataset proprietario MOV3 Project S.r.l. (2026): Caso Studio Longitudinale su Atleta Pro — Circuito ATP lungo 62 match ufficiali monitorati con IMU triassiale 3D (35 Hard, 20 Clay, 7 Grass Slam 3 su 5), di cui 55 match outdoor con copertura GPS valida (196–246 sessioni stagionali complessive).",
+    pills: [
+      "62 Match Ufficiali ATP",
+      "Hard vs Clay vs Grass",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "13 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+  {
     id: "rdm-rpe-intra-individuale-2021",
     slug: "rpe-carico-esterno-analisi-individuale-sport-di-squadra",
     categoryBadge: "SPORT DI SQUADRA // METODOLOGIA",
@@ -487,39 +520,6 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
       "4 Grafici Interattivi",
     ],
     readTime: "11 min di lettura · 4 grafici interattivi",
-    chartCount: 4,
-  },
-  {
-    id: "rdm-tennis-atp-superfici-2026",
-    slug: "tennis-atp-firma-biomeccanica-superfici-cemento-terra-erba",
-    brand: "MOV3",
-    categoryBadge: "TENNIS ATP // GPS & TELEMETRIA IMU 3D",
-    formatLabel: "Ricerca MOV3",
-    badge: "RICERCA MOV3 // PERFORMANCE LAB — 2026",
-    breadcrumbTitle: "Superfici nel Tennis ATP",
-    title:
-      "Cemento, Terra Rossa ed Erba nel Tennis ATP: La Firma Biomeccanica delle Superfici tra GPS e IMU 3D",
-    subtitle:
-      "Caso studio longitudinale su 62 match ufficiali nel circuito ATP: come l'attrito del terreno e la durata degli scambi rimodulano densità metabolica, impatti eccentrici >1,5 g e volumi cumulativi lasciando invariate le costanti strutturali del gioco.",
-    excerpt:
-      "Caso studio longitudinale su 62 match ufficiali ATP (35 Hard, 20 Clay, 7 Grass Slam) con GPS + IMU 3D: densità metabolica max su Terra (5,08 m/min HML), picco meccanico >1,5 g su Cemento (25,4% TL High), volumi max su Erba (3.676 AU) e le 2 invarianti competitive.",
-    authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
-    authorBrand: "MOV3",
-    authorLogo: "/images/logo-circle.svg",
-    authorRoleInMov3:
-      "Direzione Scientifica & Performance Lab — MOV3 Project S.r.l.",
-    originalYear: "2026",
-    hostedBy: "MOV3 Academy",
-    publishedOnPlatformLabel:
-      "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
-    datasetSummary:
-      "Dataset proprietario MOV3 Project S.r.l. (2026): Caso Studio Longitudinale su Atleta Pro — Circuito ATP lungo 62 match ufficiali monitorati con IMU triassiale 3D (35 Hard, 20 Clay, 7 Grass Slam 3 su 5), di cui 55 match outdoor con copertura GPS valida (196–246 sessioni stagionali complessive).",
-    pills: [
-      "62 Match Ufficiali ATP",
-      "Hard vs Clay vs Grass",
-      "4 Grafici Interattivi",
-    ],
-    readTime: "13 min di lettura · 4 grafici interattivi",
     chartCount: 4,
   },
   {
