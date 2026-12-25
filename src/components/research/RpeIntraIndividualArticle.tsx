@@ -7,6 +7,7 @@ import {
   ResearchBibliography,
   type BibliographyEntry,
 } from "./ResearchBibliography";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import {
   Chart1GroupFlatCloud,
   Chart2MirrorIntraSession,
@@ -367,6 +368,25 @@ export function RpeIntraIndividualArticle({
           </div>
         </section>
       </div>
+
+      {/* Executive Conclusion Abstract */}
+      <ResearchConclusionAbstract
+        context="Analisi accoppiata di 87 rilevazioni GPS e percezione dello sforzo (CR-10) lungo 24 sessioni collettive negli sport di squadra (RDM, 2021)."
+        findings={[
+          {
+            lead: "La media RPE di squadra azzera il segnale reale:",
+            detail:
+              "aggregando tutti i giocatori in un'unica correlazione trasversale, il legame tra carico esterno GPS e RPE risulta quasi nullo su ogni parametro (r tra -0,03 e +0,14), a causa del diverso ancoraggio soggettivo della scala (fino a 6 punti Borg di scarto tra compagni nella medesima seduta a parità o inversione di lavoro meccanico).",
+          },
+          {
+            lead: 'Ogni atleta possiede una specifica "firma meccanica" della fatica:',
+            detail:
+              "analizzando lo stesso giocatore nel tempo, le correlazioni riemergono con forza (r fino a +0,65 / +0,75), ma cambiano radicalmente i driver scatenanti da individuo a individuo (densità di cambi di direzione e azioni/min per alcuni, ritmo metabolico continuo W/kg per altri, costo eccentrico delle decelerazioni o volume estensivo per altri ancora, fino a profili guidati da sforzi statici/isometrici non catturati dal GPS lineare).",
+          },
+        ]}
+        takeHome="L'RPE diventa uno strumento diagnostico affidabile quando viene letto su base intra-individuale tramite Z-Score rispetto alla storia del singolo giocatore e incrociato con i parametri meccanici a cui quell'atleta è specificamente sensibile."
+        signature="RDM Research · 2021"
+      />
 
       {/* Academic Bibliography */}
       <ResearchBibliography references={RPE_REFERENCES} />

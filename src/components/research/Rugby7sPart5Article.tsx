@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart51SpeedZonesMatch,
@@ -226,6 +227,14 @@ export function Rugby7sPart5Article({ article }: Rugby7sPart5ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 5 // EVIDENZA CHIAVE"
+        summary="Nel gioco effettivo si percorrono 59 m/min >16 km/h e 28 m/min >20 km/h; la soglia dei 20 km/h predice efficacemente le altissime velocità (R = 0,70 nei profili individuali), mentre picchi >28 km/h (47%) e >30 km/h (27%) durano 3,4–4,6 s e si separano dalle pure accelerazioni brevi."
+        takeHome="Allenare separatamente accelerazioni esplosive brevi ed esposizioni lanciate >28–30 km/h per proteggere la continuità muscolo-tendinea e l'efficacia nei break."
+        signature="RDM Research · Parte 5"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

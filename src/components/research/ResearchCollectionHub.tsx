@@ -13,6 +13,10 @@ import {
   ResearchBibliography,
   RUGBY_7S_REFERENCES,
 } from "./ResearchBibliography";
+import {
+  ResearchConclusionAbstract,
+  RUGBY_7S_GENERAL_ABSTRACT,
+} from "@/components/academy/ResearchConclusionAbstract";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
 import type {
   ResearchArticleMeta,
@@ -236,6 +240,8 @@ export function ResearchCollectionHub({
             </Link>
           ))}
         </div>
+
+        <ResearchConclusionAbstract {...RUGBY_7S_GENERAL_ABSTRACT} />
 
         <ResearchBibliography
           title="Riferimenti Bibliografici della Monografia"

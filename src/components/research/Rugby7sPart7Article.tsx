@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart71WorkRestAndPassiveRecoveries,
@@ -124,6 +125,14 @@ export function Rugby7sPart7Article({ article }: Rugby7sPart7ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 7 // EVIDENZA CHIAVE"
+        summary="I recuperi passivi lunghi (0–5 W >40″) sono appena 5 per partita (3 nel 1° tempo, 2 nel 2°); sul tempo totale il 47% scorre sotto i 10 W e il 68% del tempo effettivo (295 s) si colloca sotto i 20 W tra posizionamento tattico, recupero attivo e fasi di contatto."
+        takeHome="Allenare l'efficienza del recupero attivo in movimento (5–15 W) piuttosto che basare le sedute su pause passive prolungate."
+        signature="RDM Research · Parte 7"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

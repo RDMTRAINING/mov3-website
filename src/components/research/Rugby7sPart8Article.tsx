@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart81CodVolumeAndDensity,
@@ -101,6 +102,14 @@ export function Rugby7sPart8Article({ article }: Rugby7sPart8ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 8 // EVIDENZA CHIAVE"
+        summary="Un giocatore esegue in media 237 cambi di direzione >30° (14/min) e 38 cambi intensi >20 W (1 ogni 12 s effettivi), ma solo 4 su 38 (~10%) avvengono ad angoli chiusi 135°–180° tipici delle shuttle run lineari."
+        takeHome="Privilegiare cambi d'angolo aperti (45°–90°), traiettorie curvilinee e tagli reattivi ad alta velocità d'ingresso anziché sole navette a 180°."
+        signature="RDM Research · Parte 8"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

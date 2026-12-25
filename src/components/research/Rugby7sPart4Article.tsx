@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart41AccDecPercentages,
@@ -195,6 +196,14 @@ export function Rugby7sPart4Article({ article }: Rugby7sPart4ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 4 // EVIDENZA CHIAVE"
+        summary="Valutate con soglie velocità-dipendenti (>50% e >75% max), le accelerazioni intense (27% Game Time; 47 s/match) e le decelerazioni (26%) coprono oltre metà del gioco attivo, mantenendosi stabili lungo 12 tornei (21–29 s) con forti firme individuali nascoste nel dato collettivo."
+        takeHome="Superare le soglie fisse in m/s² e monitorare sempre il rapporto >50% / >75% sul profilo del singolo giocatore."
+        signature="RDM Research · Parte 4"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

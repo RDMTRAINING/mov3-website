@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart91SampleOverview,
@@ -154,6 +155,14 @@ export function Rugby7sPart9Article({ article }: Rugby7sPart9ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 9 // EVIDENZA CHIAVE"
+        summary="Su 90 tempi e 532 possessi, né il possesso palla (correlato moderatamente solo ai punti segnati, R = 0,59) né lo scarto punti presentano correlazione con alcun parametro GPS (R da -0,06 a +0,17): attaccare e difendere richiedono lo stesso dispendio locomotore."
+        takeHome="Usare il GPS per gestire il carico e la tolleranza del torneo, senza mai giudicare la qualità tecnico-tattica della partita dai soli metri o Watt."
+        signature="RDM Research · Parte 9"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

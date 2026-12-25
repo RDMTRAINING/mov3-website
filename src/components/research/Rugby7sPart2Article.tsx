@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart21TotalDistance,
@@ -259,6 +260,14 @@ export function Rugby7sPart2Article({ article }: Rugby7sPart2ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 2 // EVIDENZA CHIAVE"
+        summary="In un match si percorrono mediamente 1673 m (106 m/min sul tempo totale, 177 m/min sul tempo effettivo) con differenze minime tra Forwards e Backs; tuttavia il ritmo di corsa (m/min) mostra correlazione debole o nulla con l'alta intensità (>20 W: R = 0,29; >16 km/h: R = -0,09)."
+        takeHome="Usare la distanza come contenitore generale di volume, affiancando sempre metriche metaboliche e accelerative per misurare l'intensità reale."
+        signature="RDM Research · Parte 2"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

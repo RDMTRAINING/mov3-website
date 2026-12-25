@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart61IntenseActionsOverview,
@@ -208,6 +209,14 @@ export function Rugby7sPart6Article({ article }: Rugby7sPart6ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 6 // EVIDENZA CHIAVE"
+        summary="In una partita si eseguono ~44 azioni intense >20 W (~6/min effettivi; 18% >35 W con durata media 4,4 s); il 51% avviene in reiterazione con micro-pause <5″ ad alta potenza (13,3–14,2 W), creando nel 28% dei blocchi sforzi continui da 16 a 32 s a ~22 W medi."
+        takeHome="Condizionare la tolleranza glicolitica sui cluster reiterati (16–32 s) senza perdere la qualità esplosiva del 72% di azioni brevi (≤9 s)."
+        signature="RDM Research · Parte 6"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

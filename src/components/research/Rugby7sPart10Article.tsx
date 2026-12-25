@@ -8,6 +8,10 @@ import {
   RUGBY_7S_REFERENCES,
 } from "./ResearchBibliography";
 import {
+  ResearchConclusionAbstract,
+  RUGBY_7S_GENERAL_ABSTRACT,
+} from "@/components/academy/ResearchConclusionAbstract";
+import {
   Chart101UnionVsSevensDistTime,
   Chart102UnionVsSevensActions,
   Chart103MpAndWorkRestGap,
@@ -217,6 +221,8 @@ export function Rugby7sPart10Article({ article }: Rugby7sPart10ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract {...RUGBY_7S_GENERAL_ABSTRACT} />
 
       <ResearchBibliography
         title="Riferimenti Bibliografici della Monografia"

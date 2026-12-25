@@ -4,6 +4,7 @@ import type { StandaloneResearchArticle } from "@/data/researchArticles";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
 import { ResearchConsultingBridge } from "./ResearchConsultingBridge";
 import { ResearchBibliography } from "./ResearchBibliography";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import {
   Chart1MatchArchetypesDivergence,
   Chart2TrainingVsMatchIndividual,
@@ -379,6 +380,25 @@ export function PlayerLoadVsAccArticle({ paper }: PlayerLoadVsAccArticleProps) {
           </h2>
 
           <Chart4DiagnosticQuadrants />
+
+          {/* Executive Conclusion Abstract */}
+          <ResearchConclusionAbstract
+            context="Confronto fisico-matematico ed empirico su 6 archetipi funzionali (P1..P6) tra Gara Ufficiale, Allenamento Tipo 1 e Allenamento Tipo 2 negli sport di squadra (RDM, 2024)."
+            findings={[
+              {
+                lead: "Due algoritmi inerziali non sono intercambiabili:",
+                detail:
+                  "mentre il Volume Accelerativo (accelerazione dinamica integrata, media gara 2.151 AU) restituisce un impegno sistemico omogeneo tra tutti gli archetipi (-9% .. +14%), il Player Load (derivata del Jerk triassiale, media gara 526 AU, SD 17%) è fortemente polarizzato dagli impatti verticali della corsa in campo aperto (+30% sugli esterni veloci P6 contro -20% sui profili di spazio stretto P1).",
+              },
+              {
+                lead: 'Il falso positivo del "100% Match" in allenamento:',
+                detail:
+                  "nell'Allenamento Tipo 1 la media squadra del Player Load tocca il 98%–101% della gara (contro l'83% del Volume Accelerativo; 81% vs 67% nell'Allenamento Tipo 2), nascondendo però un'inversione rischiosa: gli archetipi veloci ad alto PL competitivo si fermano al 77%–88% del proprio match, mentre i profili interni superano il 100% accumulando corsa generica non specifica.",
+              },
+            ]}
+            takeHome="Valutare l'allenamento sulla media collettiva di un singolo parametro IMU espone al rischio simultaneo di sotto-allenare i profili veloci e sovraccaricare i profili di spazio stretto; la lettura corretta richiede il confronto congiunto dei due indici rapportati al 100% Match individuale di ruolo."
+            signature="RDM Research · 2024"
+          />
 
           {/* Academic References */}
           <ResearchBibliography references={REFERENCES} />

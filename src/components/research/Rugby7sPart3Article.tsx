@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart31MetabolicPowerHalves,
@@ -211,6 +212,14 @@ export function Rugby7sPart3Article({ article }: Rugby7sPart3ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 3 // EVIDENZA CHIAVE"
+        summary="La Potenza Metabolica media sale da 10,5 W sul tempo totale a 17,3 W nel gioco effettivo (+5,5% nei Backs), ma decade linearmente all'accumularsi di sequenze prolungate >30–40 s nello stesso tempo (R = -0,95 / -0,96), pur restando sostenibile fino alle finali di torneo."
+        takeHome="Alternare intenzionalmente blocchi brevi ad altissima potenza e sequenze lunghe di tenuta per preparare l'atleta al decadimento metabolico intra-gara."
+        signature="RDM Research · Parte 3"
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

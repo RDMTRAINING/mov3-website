@@ -2,6 +2,7 @@ import { Zap } from "lucide-react";
 import type { ResearchArticleMeta } from "@/data/researchArticles";
 import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
+import { ResearchConclusionAbstract } from "@/components/academy/ResearchConclusionAbstract";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
   Chart1TotalTime,
@@ -304,6 +305,14 @@ export function Rugby7sPart1Article({ article }: Rugby7sPart1ArticleProps) {
       </div>
 
       {/* Chapter Prev / Next Navigation */}
+      <ResearchConclusionAbstract
+        variant="compact"
+        title="SINTESI DEL CAPITOLO 1 // EVIDENZA CHIAVE"
+        summary="La partita internazionale di Rugby Sevens dura mediamente 950 s (443 s di gioco effettivo, rapporto Work : Rest 1 : 1,1) articolati in 15 sequenze da ~29 s, con il 76% delle azioni comprese tra 0 e 40 s e forti differenze legate allo stile tattico dell'avversario."
+        takeHome="Progettare le esercitazioni sul profilo reale delle sequenze (20–40 s con recuperi incompleti), evitando di tarare i volumi sulla sola durata nominale dei 14 minuti."
+        signature="RDM Research · Parte 1"
+      />
+
       <ResearchChapterNav currentChapter={article.chapterNumber} />
 
       {/* Author & Hosting Platform Attribution Footer */}
