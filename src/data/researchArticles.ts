@@ -519,6 +519,37 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     readTime: "13 min di lettura · 4 grafici interattivi",
     chartCount: 4,
   },
+  {
+    id: "rdm-wellness-triage-sottoscale-2021",
+    slug: "wellness-triage-mattutino-sottoscale-zscore-sport-di-squadra",
+    categoryBadge: "SPORT DI SQUADRA // MONITORING & READINESS",
+    formatLabel: "Articolo Scientifico",
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — ARTICOLO SCIENTIFICO",
+    breadcrumbTitle: "Triage Wellness & Sottoscale Individuali",
+    title:
+      "Oltre il Punteggio Totale: Perché il Triage Wellness Funziona Solo Scomponendo le Sottoscale su Base Individuale",
+    subtitle:
+      "Analisi su 253 rilevazioni mattutine in 5 microcicli intensivi: effetto soffitto degli item motivazionali, sensibilità selettiva di condizione muscolare ed energia, paradosso del sonno d'ingresso e legame intra-individuale con l'RPE.",
+    excerpt:
+      "Analisi su 253 screening Wellness mattutini e 196 accoppiamenti RPE in 5 microcicli intensivi: Body Condition (40,7%) ed Energia (21,2%) spiegano il 61,9% del calo, crollo sonno ≤6 h dal 25,3% al 3,8% e Z-score intra-atleta r = -0,24.",
+    authorName: "Riccardo Di Maio",
+    authorBrand: "RDM",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+    originalYear: "2021",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+    datasetSummary:
+      "Dataset proprietario RDM (2021): 253 screening Wellness mattutini completi (6 sottoscale 1–5 + ore di sonno) e 196 accoppiamenti giornalieri con l'RPE di seduta raccolti lungo 5 microcicli collegiali intensivi negli sport di squadra.",
+    pills: [
+      "253 Rilevazioni Wellness",
+      "5 Microcicli Intensivi",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "12 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
 ];
 
 export function getStandaloneResearchBySlug(
