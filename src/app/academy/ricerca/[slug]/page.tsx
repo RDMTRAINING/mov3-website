@@ -16,6 +16,7 @@ import { ResearchCollectionHub } from "@/components/research/ResearchCollectionH
 import { RpeIntraIndividualArticle } from "@/components/research/RpeIntraIndividualArticle";
 import { PlayerLoadVsAccArticle } from "@/components/research/PlayerLoadVsAccArticle";
 import { PushingMechanicsArticle } from "@/components/research/PushingMechanicsArticle";
+import { TennisSurfacesArticle } from "@/components/research/TennisSurfacesArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
 import { Rugby7sPart3Article } from "@/components/research/Rugby7sPart3Article";
@@ -130,6 +131,8 @@ export default async function AcademyResearchArticlePage({
             <PlayerLoadVsAccArticle paper={standalone} />
           ) : standalone.id === "rdm-spinta-contrasto-vs-instabilita-2018" ? (
             <PushingMechanicsArticle paper={standalone} />
+          ) : standalone.id === "rdm-tennis-atp-superfici-2026" ? (
+            <TennisSurfacesArticle paper={standalone} />
           ) : (
             <RpeIntraIndividualArticle paper={standalone} />
           )}

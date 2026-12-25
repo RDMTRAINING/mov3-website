@@ -488,6 +488,37 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     readTime: "11 min di lettura · 4 grafici interattivi",
     chartCount: 4,
   },
+  {
+    id: "rdm-tennis-atp-superfici-2026",
+    slug: "tennis-atp-firma-biomeccanica-superfici-cemento-terra-erba",
+    categoryBadge: "TENNIS ATP // GPS & TELEMETRIA IMU 3D",
+    formatLabel: "Caso Studio Scientifico",
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — CASO STUDIO SCIENTIFICO",
+    breadcrumbTitle: "Superfici nel Tennis ATP",
+    title:
+      "Cemento, Terra Rossa ed Erba nel Tennis ATP: La Firma Biomeccanica delle Superfici tra GPS e IMU 3D",
+    subtitle:
+      "Caso studio longitudinale su 62 match ufficiali nel circuito ATP: come l'attrito del terreno e la durata degli scambi rimodulano densità metabolica, impatti eccentrici >1,5 g e volumi cumulativi lasciando invariate le costanti strutturali del gioco.",
+    excerpt:
+      "Caso studio longitudinale su 62 match ufficiali ATP (35 Hard, 20 Clay, 7 Grass Slam) con GPS + IMU 3D: densità metabolica max su Terra (5,08 m/min HML), picco meccanico >1,5 g su Cemento (25,4% TL High), volumi max su Erba (3.676 AU) e le 2 invarianti competitive.",
+    authorName: "Riccardo Di Maio",
+    authorBrand: "RDM",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+    originalYear: "2026",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+    datasetSummary:
+      "Dataset proprietario RDM (2026): Caso Studio Longitudinale su Atleta Pro — Circuito ATP lungo 62 match ufficiali monitorati con IMU triassiale 3D (35 Hard, 20 Clay, 7 Grass Slam 3 su 5), di cui 55 match outdoor con copertura GPS valida (196–246 sessioni stagionali complessive).",
+    pills: [
+      "62 Match Ufficiali ATP",
+      "Hard vs Clay vs Grass",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "13 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
 ];
 
 export function getStandaloneResearchBySlug(
