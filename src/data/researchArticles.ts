@@ -426,6 +426,37 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     readTime: "11 min di lettura · 4 grafici interattivi",
     chartCount: 4,
   },
+  {
+    id: "rdm-player-load-vs-volume-accelerativo-2024",
+    slug: "player-load-vs-volume-accelerativo-sport-di-squadra",
+    categoryBadge: "SPORT DI SQUADRA // TELEMETRIA IMU",
+    formatLabel: "Articolo Scientifico",
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — ARTICOLO SCIENTIFICO",
+    breadcrumbTitle: "Player Load vs Volume Accelerativo",
+    title:
+      "Player Load vs Volume Accelerativo: Perché Due Indici Inerziali Raccontano Due Partite Diverse",
+    subtitle:
+      "Analisi fisico-matematica ed empirica tra algoritmi basati sul Jerk triassiale e volume accelerativo integrato nel confronto tra Gara Ufficiale, Allenamento Tipo 1 e Allenamento Tipo 2.",
+    excerpt:
+      "Confronto fisico-matematico ed empirico tra Player Load (Jerk triassiale, SD 17%, -20%..+30%) e Volume Accelerativo integrato (-9%..+14%) su 6 archetipi funzionali tra Gara Ufficiale, Allenamento Tipo 1 e Allenamento Tipo 2.",
+    authorName: "Riccardo Di Maio",
+    authorBrand: "RDM",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+    originalYear: "2024",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+    datasetSummary:
+      "Dataset proprietario RDM (2024): analisi telemetrica IMU triassiale su 6 archetipi locomotori funzionali (P1–P6) nel confronto tra Gara Ufficiale, Allenamento Tipo 1 e Allenamento Tipo 2 negli sport di squadra.",
+    pills: [
+      "Match vs Allenamento Tipo 1 & 2",
+      "6 Archetipi Funzionali",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "12 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
 ];
 
 export function getStandaloneResearchBySlug(
