@@ -464,7 +464,8 @@ export function TennisSurfacesArticle({ paper }: TennisSurfacesArticleProps) {
 
       {/* CONCLUSION ABSTRACT */}
       <ResearchConclusionAbstract
-        context="Caso studio longitudinale su un giocatore professionista del circuito ATP lungo 62 match ufficiali (35 Hard, 20 Clay, 7 Grass Slam 3 su 5; 196–246 sessioni stagionali complessive) monitorati con sensoristica integrata GPS + IMU triassiale 3D (RDM, 2026)."
+        brand="MOV3"
+        context="Caso studio longitudinale su un giocatore professionista del circuito ATP lungo 62 match ufficiali (35 Hard, 20 Clay, 7 Grass Slam 3 su 5; 196–246 sessioni stagionali complessive) monitorati con sensoristica integrata GPS + IMU triassiale 3D (MOV3 Project S.r.l., 2026)."
         findings={[
           {
             lead: "Ogni superficie impone uno stress dominante specifico:",
@@ -483,7 +484,7 @@ export function TennisSurfacesArticle({ paper }: TennisSurfacesArticleProps) {
           },
         ]}
         takeHome="Programmare i blocchi di transizione tra superfici guardando solo i minuti in campo o i metri percorsi espone l'atleta a sovraccarichi tendinei o deficit metabolici; la preparazione deve modulare selettivamente densità metabolica (HML/min) per la terra, tolleranza agli urti eccentrici secchi (TL% High >1,5 g) per il cemento e capacità volumetrica a baricentro basso per l'erba Slam."
-        signature="RDM Research · 2026"
+        signature="MOV3 Project S.r.l. · 2026"
       />
 
       {/* BIBLIOGRAPHY */}
@@ -494,24 +495,20 @@ export function TennisSurfacesArticle({ paper }: TennisSurfacesArticleProps) {
       {/* CONSULTING BRIDGE */}
       <ResearchConsultingBridge />
 
-      {/* Standalone Author & Hosting Attribution Footer */}
+      {/* Standalone Official MOV3 Attribution Footer */}
       <aside className="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC]">
         <div className="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-12 md:divide-x md:divide-y-0">
           <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center md:col-span-8">
-            <div className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-2.5">
-              <img
-                src={paper.authorLogo}
-                alt="Logo RDM — Riccardo Di Maio"
-                className="h-full w-full object-contain"
-              />
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center">
+              <Mov3Logo alt="MOV3 Project S.r.l." compactHat className="h-14 w-14" />
             </div>
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#185CFF]">
-                AUTORE &amp; TITOLARE ESCLUSIVO DELLA RICERCA
+                RICERCA UFFICIALE MOV3 PROJECT S.R.L.
               </p>
               <p className="mt-1 text-sm font-bold text-slate-900 sm:text-base">
-                Ricerca e Studio originale di {paper.authorName} (
-                {paper.authorBrand}, {paper.originalYear})
+                Ricerca Originale MOV3 Project S.r.l. — Direzione Scientifica
+                &amp; Performance Lab ({paper.originalYear})
               </p>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 {paper.datasetSummary}
@@ -522,7 +519,7 @@ export function TennisSurfacesArticle({ paper }: TennisSurfacesArticleProps) {
           <div className="flex flex-col justify-between bg-white p-6 md:col-span-4">
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-                CANALE DI DIVULGAZIONE
+                PUBBLICAZIONE UFFICIALE
               </p>
               <div className="mt-2.5 flex items-center gap-2.5">
                 <Mov3Logo alt="MOV3" compactHat className="h-8 w-8" />

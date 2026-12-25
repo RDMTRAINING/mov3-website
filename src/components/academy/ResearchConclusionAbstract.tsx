@@ -1,7 +1,9 @@
 import { CheckCircle2, FileCheck2, Sparkles } from "lucide-react";
+import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 export interface ResearchConclusionFullProps {
   variant?: "full";
+  brand?: "MOV3" | "RDM";
   title?: string;
   context: string;
   findings: { lead: string; detail: string }[];
@@ -11,6 +13,7 @@ export interface ResearchConclusionFullProps {
 
 export interface ResearchConclusionCompactProps {
   variant: "compact";
+  brand?: "MOV3" | "RDM";
   title?: string;
   summary: string;
   takeHome?: string;
@@ -24,7 +27,10 @@ export type ResearchConclusionAbstractProps =
 export function ResearchConclusionAbstract(
   props: ResearchConclusionAbstractProps
 ) {
-  const signature = props.signature ?? "RDM Research";
+  const brand = props.brand ?? "RDM";
+  const isMov3 = brand === "MOV3";
+  const signature =
+    props.signature ?? (isMov3 ? "MOV3 Project S.r.l." : "RDM Research");
 
   if (props.variant === "compact") {
     return (
@@ -74,9 +80,12 @@ export function ResearchConclusionAbstract(
             {props.title ?? "Abstract Conclusivo — Cosa Dimostra Questa Ricerca"}
           </h3>
         </div>
-        <span className="rounded-md bg-[#0B1528] px-2.5 py-1 font-mono text-[10.5px] font-bold tracking-wider text-[#E6FF00]">
-          {signature}
-        </span>
+        <div className="flex items-center gap-2">
+          {isMov3 && <Mov3Logo alt="MOV3" compactHat className="h-7 w-7 shrink-0" />}
+          <span className="rounded-md bg-[#0B1528] px-2.5 py-1 font-mono text-[10.5px] font-bold tracking-wider text-[#E6FF00]">
+            {signature}
+          </span>
+        </div>
       </div>
 
       {/* 3 Structured Blocks */}

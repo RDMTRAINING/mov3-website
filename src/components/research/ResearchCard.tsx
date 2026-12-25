@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
 
 export interface ResearchCardProps {
+  brand?: "MOV3" | "RDM";
   categoryBadge: string;
   formatLabel: string;
   title: string;
@@ -26,6 +27,7 @@ export interface ResearchCardProps {
 }
 
 export function ResearchCard({
+  brand,
   categoryBadge,
   formatLabel,
   title,
@@ -36,6 +38,7 @@ export function ResearchCard({
   href,
   onClick,
 }: ResearchCardProps) {
+  const isMov3Brand = brand === "MOV3" || attribution.type === "mov3";
   const inner = (
     <article className="group flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:border-[#185CFF] hover:bg-white hover:shadow-[0_8px_24px_rgba(24,92,255,0.07)]">
       <div>
@@ -73,7 +76,7 @@ export function ResearchCard({
 
       {/* Card Footer: Uniform Attribution + CTA */}
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
-        {attribution.type === "rdm" ? (
+        {!isMov3Brand && attribution.type === "rdm" ? (
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex h-8 w-11 shrink-0 items-center justify-center rounded border border-slate-200 bg-white p-1">
               <img
@@ -92,14 +95,16 @@ export function ResearchCard({
             </div>
           </div>
         ) : (
-          <div className="flex min-w-0 items-center gap-2">
-            <Mov3Logo alt="MOV3" compactHat className="h-7 w-7" />
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Mov3Logo alt="MOV3" compactHat className="h-8 w-8 shrink-0" />
             <div className="min-w-0 leading-tight">
               <p className="truncate text-[11px] font-bold text-slate-900">
                 {attribution.authorLine}
               </p>
               <p className="truncate font-mono text-[9.5px] text-slate-500">
-                {attribution.metaLine}
+                {attribution.type === "mov3"
+                  ? attribution.metaLine
+                  : attribution.hostedLine}
               </p>
             </div>
           </div>

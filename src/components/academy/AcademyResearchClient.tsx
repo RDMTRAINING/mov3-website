@@ -82,24 +82,36 @@ export function AcademyResearchClient() {
             />
           ))}
 
-          {standaloneResearchArticles.map((paper) => (
-            <ResearchCard
-              key={paper.id}
-              categoryBadge={paper.categoryBadge}
-              formatLabel={paper.formatLabel}
-              title={paper.title}
-              abstract={paper.subtitle}
-              pills={paper.pills}
-              attribution={{
-                type: "rdm",
-                logoSrc: paper.authorLogo,
-                authorLine: `${paper.authorName} (${paper.authorBrand}, ${paper.originalYear})`,
-                hostedLine: `Ospitato su ${paper.hostedBy}`,
-              }}
-              ctaLabel="Apri Studio"
-              href={`/academy/ricerca/${paper.slug}`}
-            />
-          ))}
+          {standaloneResearchArticles.map((paper) => {
+            const isMov3 = paper.brand === "MOV3";
+            return (
+              <ResearchCard
+                key={paper.id}
+                brand={paper.brand ?? "RDM"}
+                categoryBadge={paper.categoryBadge}
+                formatLabel={paper.formatLabel}
+                title={paper.title}
+                abstract={paper.subtitle}
+                pills={paper.pills}
+                attribution={
+                  isMov3
+                    ? {
+                        type: "mov3",
+                        authorLine: paper.authorName,
+                        metaLine: `Ricerca Originale MOV3 · ${paper.originalYear}`,
+                      }
+                    : {
+                        type: "rdm",
+                        logoSrc: paper.authorLogo,
+                        authorLine: `${paper.authorName} (${paper.authorBrand}, ${paper.originalYear})`,
+                        hostedLine: `Ospitato su ${paper.hostedBy}`,
+                      }
+                }
+                ctaLabel="Apri Studio"
+                href={`/academy/ricerca/${paper.slug}`}
+              />
+            );
+          })}
 
           {researchWhitepapers.map((item) => (
             <ResearchCard

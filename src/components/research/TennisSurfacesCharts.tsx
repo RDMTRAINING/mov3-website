@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ResearchChartShell } from "./ChartPrimitives";
 
 const DATASET_TAG = "Caso Studio Longitudinale ATP · N = 62 Match (55 GPS Outdoor)";
-const SOURCE_CAPTION = "Fonte dati: Di Maio (2026) — RDM";
+const SOURCE_CAPTION = "Fonte dati: MOV3 Project S.r.l. — Direzione Scientifica (2026)";
 
 type SurfaceKey = "hard" | "clay" | "grass";
 
