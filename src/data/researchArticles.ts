@@ -457,6 +457,37 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     readTime: "12 min di lettura · 4 grafici interattivi",
     chartCount: 4,
   },
+  {
+    id: "rdm-spinta-contrasto-vs-instabilita-2018",
+    slug: "spinta-contrasto-reale-vs-instabilita-vincolata-emg-baropodometria-imu",
+    categoryBadge: "BIOMECCANICA // sEMG · BAROPODOMETRIA · IMU",
+    formatLabel: "Articolo Scientifico",
+    badge: "RICERCA RDM // OSPITATA DA MOV3 — ARTICOLO SCIENTIFICO",
+    breadcrumbTitle: "Spinta Reale vs Instabilità Vincolata",
+    title:
+      "Spinta in Contrasto Reale vs Instabilità Vincolata: Analisi Sincronizzata sEMG, Pressioni Plantari e Accelerometria Triassiale",
+    subtitle:
+      "Confronto biomeccanico multi-sensore tra azione di spinta contro opposizione reale e training di spinta con corde instabili: cinetica degli appoggi, traslazione del picco di forza e reclutamento neuromuscolare della catena estensoria.",
+    excerpt:
+      "Acquisizione sincronizzata sEMG (VM, RF, GL, GM), baropodometria dinamica PEDAR (+25,4% forza cumulata su 9 s) e IMU 3D tra contrasto reale e instabilità vincolata su corde (RDM, 2018 — Progetto di Ricerca Scuola dello Sport).",
+    authorName: "Riccardo Di Maio",
+    authorBrand: "RDM",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3: "Riccardo Di Maio — Direttore Scientifico MOV3",
+    originalYear: "2018",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+    datasetSummary:
+      "Studio sperimentale originale RDM (2018 — Progetto di Ricerca Scuola dello Sport): acquisizione biomeccanica sincronizzata con elettromiografia di superficie (sEMG su 4 distretti), baropodometria dinamica in-shoe (PEDAR) e accelerometria triassiale IMU negli sport di squadra e di contatto.",
+    pills: [
+      "3 Sensori Sincronizzati",
+      "sEMG + PEDAR + IMU 3D",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "11 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
 ];
 
 export function getStandaloneResearchBySlug(

@@ -15,6 +15,7 @@ import { ResearchAttributionHeader } from "@/components/research/ResearchAttribu
 import { ResearchCollectionHub } from "@/components/research/ResearchCollectionHub";
 import { RpeIntraIndividualArticle } from "@/components/research/RpeIntraIndividualArticle";
 import { PlayerLoadVsAccArticle } from "@/components/research/PlayerLoadVsAccArticle";
+import { PushingMechanicsArticle } from "@/components/research/PushingMechanicsArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
 import { Rugby7sPart3Article } from "@/components/research/Rugby7sPart3Article";
@@ -127,6 +128,8 @@ export default async function AcademyResearchArticlePage({
           <ResearchAttributionHeader standalone={standalone} />
           {standalone.id === "rdm-player-load-vs-volume-accelerativo-2024" ? (
             <PlayerLoadVsAccArticle paper={standalone} />
+          ) : standalone.id === "rdm-spinta-contrasto-vs-instabilita-2018" ? (
+            <PushingMechanicsArticle paper={standalone} />
           ) : (
             <RpeIntraIndividualArticle paper={standalone} />
           )}

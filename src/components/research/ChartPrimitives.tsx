@@ -11,6 +11,7 @@ export function ResearchChartShell({
   subtitle,
   controls,
   datasetTag = "Dataset Rugby Sevens 2014–2020",
+  sourceCaption = RDM_SOURCE_CAPTION,
   children,
 }: {
   code: string;
@@ -18,6 +19,7 @@ export function ResearchChartShell({
   subtitle?: string;
   controls?: ReactNode;
   datasetTag?: string;
+  sourceCaption?: string;
   children: ReactNode;
 }) {
   return (
@@ -40,7 +42,7 @@ export function ResearchChartShell({
       <div className="p-5 sm:p-6">{children}</div>
 
       <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-[#F8FAFC]/70 px-5 py-2.5 font-mono text-[10.5px] text-slate-500 sm:px-6">
-        <span>{RDM_SOURCE_CAPTION}</span>
+        <span>{sourceCaption}</span>
         <span className="text-slate-400">{datasetTag}</span>
       </figcaption>
     </figure>
