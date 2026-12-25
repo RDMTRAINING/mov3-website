@@ -32,9 +32,12 @@ export function Rugby7sPart7Article({ article }: Rugby7sPart7ArticleProps) {
           <div className="mt-4 space-y-4">
             <p>
               Come emerso dall&apos;analisi delle sequenze di gioco del Capitolo
-              1, il rapporto medio lavoro/recupero del Rugby Sevens si attesta a{" "}
-              <strong>1 : 1,1</strong>: per ogni 100 s di gioco attivo
-              corrispondono mediamente 110 s di non gioco. Osservando però la
+              1 — e confermato dalla letteratura sulle richieste intermittenti
+              del Sevens internazionale (<em>Higham et al., 2012</em>;{" "}
+              <em>Ross, Gill &amp; Cronin, 2014</em>;{" "}
+              <em>Furlan et al., 2015</em>) — il rapporto medio lavoro/recupero
+              del Rugby Sevens si attesta a <strong>1 : 1,1</strong>: per ogni
+              100 s di gioco attivo corrispondono mediamente 110 s di non gioco. Osservando però la
               distribuzione tra i diversi incontri, il rapporto{" "}
               <strong>W/R</strong> si concentra soprattutto nelle fasce{" "}
               <strong>0,6–0,8 (29%)</strong> e <strong>0,8–1,0 (38%)</strong>,

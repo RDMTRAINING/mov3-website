@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, BookMarked } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { StandaloneResearchArticle } from "@/data/researchArticles";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
 import { ResearchConsultingBridge } from "./ResearchConsultingBridge";
+import { ResearchBibliography } from "./ResearchBibliography";
 import {
   Chart1MatchArchetypesDivergence,
   Chart2TrainingVsMatchIndividual,
@@ -380,22 +381,7 @@ export function PlayerLoadVsAccArticle({ paper }: PlayerLoadVsAccArticleProps) {
           <Chart4DiagnosticQuadrants />
 
           {/* Academic References */}
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
-            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#185CFF]">
-              <BookMarked className="h-4 w-4" />
-              RIFERIMENTI BIBLIOGRAFICI
-            </div>
-            <ol className="mt-4 space-y-2.5 pl-5 text-xs leading-relaxed text-slate-700 list-decimal sm:text-[13px]">
-              {REFERENCES.map((ref, i) => (
-                <li key={i}>
-                  <span className="font-semibold text-slate-900">
-                    {ref.authors}
-                  </span>{" "}
-                  <em>{ref.title}</em> {ref.journal}
-                </li>
-              ))}
-            </ol>
-          </div>
+          <ResearchBibliography references={REFERENCES} />
         </section>
       </div>
 

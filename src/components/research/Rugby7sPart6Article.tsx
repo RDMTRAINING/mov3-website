@@ -146,10 +146,14 @@ export function Rugby7sPart6Article({ article }: Rugby7sPart6ArticleProps) {
 
           <div className="mt-4 space-y-4">
             <p>
-              Il dato forse più illuminante dell&apos;intero studio riguarda la
-              distribuzione temporale delle azioni intense. Quasi metà degli
-              eventi (<strong>49%</strong>, <em>Single</em>) è seguita da un
-              recupero <strong>&gt;5&quot;</strong> in cui la{" "}
+              Il dato forse più illuminante dell&apos;intero studio — in piena
+              coerenza con gli studi sulle fluttuazioni di picco e sui{" "}
+              <em>Worst-Case Scenarios</em> del Sevens internazionale (
+              <em>Higham et al., 2012</em>; <em>Ross, Gill &amp; Cronin, 2014</em>;{" "}
+              <em>Furlan et al., 2015</em>) — riguarda la distribuzione
+              temporale delle azioni intense. Quasi metà degli eventi (
+              <strong>49%</strong>, <em>Single</em>) è seguita da un recupero{" "}
+              <strong>&gt;5&quot;</strong> in cui la{" "}
               <strong>Potenza Metabolica</strong> scende a{" "}
               <strong>7,0 W</strong>, permettendo un reale ristoro energetico.
               L&apos;altro <strong>51%</strong> avviene invece in{" "}

@@ -4,6 +4,10 @@ import type { StandaloneResearchArticle } from "@/data/researchArticles";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
 import { ResearchConsultingBridge } from "./ResearchConsultingBridge";
 import {
+  ResearchBibliography,
+  type BibliographyEntry,
+} from "./ResearchBibliography";
+import {
   Chart1GroupFlatCloud,
   Chart2MirrorIntraSession,
   Chart3PearsonHeatmap,
@@ -26,6 +30,56 @@ const QUICK_SECTIONS = [
   { id: "bias-ancoraggio", label: "02. Bias di Ancoraggio Soggettivo" },
   { id: "svolta-individuale", label: "03. Svolta Intra-Individuale (5 Archetipi)" },
   { id: "protocollo-zscore", label: "04. Protocollo Z-Score & 4 Regole" },
+];
+
+const RPE_REFERENCES: BibliographyEntry[] = [
+  {
+    authors: "Borg, G. (1998).",
+    title: "Borg's Perceived Exertion and Pain Scales.",
+    journal: "Champaign, IL: Human Kinetics.",
+  },
+  {
+    authors: "Bland, J. M., & Altman, D. G. (1995).",
+    title:
+      "Calculating correlation coefficients with repeated observations: Part 1—Correlation within subjects.",
+    journal: "BMJ, 310(6977), 446.",
+  },
+  {
+    authors:
+      "Foster, C., Florhaug, J. A., Franklin, J., Gottschall, L., Hrovatin, L. A., Parker, S., Doleshal, P., & Dodge, C. (2001).",
+    title: "A new approach to monitoring exercise training.",
+    journal:
+      "Journal of Strength and Conditioning Research, 15(1), 109–115.",
+  },
+  {
+    authors:
+      "Gaudino, P., Iaia, F. M., Strudwick, A. J., Hawkins, R. D., Alberti, G., Atkinson, G., & Gregson, W. (2015).",
+    title:
+      "Factors influencing perception of effort (session rating of perceived exertion) during elite soccer training.",
+    journal:
+      "International Journal of Sports Physiology and Performance, 10(7), 860–864.",
+  },
+  {
+    authors:
+      "Bartlett, J. D., O'Connor, F., Pitchford, N., Torres-Ronda, L., & Robertson, S. J. (2017).",
+    title:
+      "Relationships between internal and external training load in team-sport athletes: Evidence for an individualized approach.",
+    journal:
+      "International Journal of Sports Physiology and Performance, 12(2), 230–234.",
+  },
+  {
+    authors:
+      "McLaren, S. J., Macpherson, T. W., Coutts, A. J., Hurst, C., Spears, I. R., & Weston, M. (2018).",
+    title:
+      "The relationships between internal and external measures of training load and intensity in team sports: A meta-analysis.",
+    journal: "Sports Medicine, 48(3), 641–658.",
+  },
+  {
+    authors: "Impellizzeri, F. M., Marcora, S. M., & Coutts, A. J. (2019).",
+    title: "Internal and external training load: 15 years on.",
+    journal:
+      "International Journal of Sports Physiology and Performance, 14(2), 270–273.",
+  },
 ];
 
 export function RpeIntraIndividualArticle({
@@ -84,10 +138,13 @@ export function RpeIntraIndividualArticle({
             <p>
               Negli <strong>sport di squadra ad alta intensità intermittente</strong>{" "}
               è prassi diffusa valutare il peso di una seduta calcolando la{" "}
-              <strong>media dell&apos;RPE di gruppo</strong> (scala Borg CR-10)
-              oppure cercando una correlazione trasversale diretta tra i metri
-              percorsi o la potenza metabolica media della squadra e i voti
-              dichiarati al termine dell&apos;allenamento.
+              <strong>media dell&apos;RPE di gruppo</strong> — costrutto
+              psicofisico introdotto con la scala CR-10 da{" "}
+              <em>Borg (1998)</em> ed esteso al monitoraggio della seduta (
+              <em>session-RPE</em>) da <em>Foster et al. (2001)</em> — oppure
+              cercando una correlazione trasversale diretta tra i metri percorsi
+              o la potenza metabolica media della squadra e i voti dichiarati al
+              termine dell&apos;allenamento.
             </p>
             <p>
               Quando si aggregano in un unico campione trasversale le{" "}
@@ -99,7 +156,13 @@ export function RpeIntraIndividualArticle({
               il coefficiente di Pearson <strong>r</strong> oscilla tra{" "}
               <strong>-0,03 e +0,14</strong>, con una varianza spiegata
               inferiore al <strong>2%</strong> (<strong>r = +0,09</strong>,{" "}
-              <strong>R² = 0,008</strong> per la Potenza Metabolica Media).
+              <strong>R² = 0,008</strong> per la Potenza Metabolica Media). Come
+              chiarito sul piano biostatistico da{" "}
+              <em>Bland &amp; Altman (1995)</em>, calcolare un unico
+              coefficiente di correlazione aggregando osservazioni ripetute di
+              soggetti diversi viola l&apos;indipendenza dei dati e produce
+              stime distorte o artificialmente nulle rispetto all&apos;analisi{" "}
+              <em>within-subject</em>.
             </p>
             <p>
               Una lettura superficiale porterebbe a scartare l&apos;RPE come
@@ -126,8 +189,12 @@ export function RpeIntraIndividualArticle({
             <p>
               Il primo motivo per cui il confronto tra giocatori diversi
               fallisce è che ogni atleta possiede un proprio{" "}
-              <strong>ancoraggio interno della scala CR-10</strong>. Isolando
-              atleti che hanno svolto{" "}
+              <strong>ancoraggio interno della scala CR-10</strong>, a cui si
+              somma il disaccoppiamento fisiologico e percettivo tra{" "}
+              <em>external load</em> (lavoro meccanico svolto) e{" "}
+              <em>internal load</em> (risposta psicobiologica individuale allo
+              stimolo; <em>Impellizzeri, Marcora &amp; Coutts, 2019</em>).
+              Isolando atleti che hanno svolto{" "}
               <strong>la stessa identica sessione collettiva</strong>, emergono
               sistematicamente scarti da <strong>3 a 6 punti RPE</strong>,
               spesso con andamento paradosso rispetto al lavoro meccanico
@@ -174,9 +241,13 @@ export function RpeIntraIndividualArticle({
                 non esiste un&apos;unica metrica GPS universale che governi la
                 fatica percepita di tutti gli atleti
               </strong>
-              . A seconda del profilo neuromuscolare, della struttura corporea e
-              delle richieste del ruolo, giocatori diversi rispondono a stimoli
-              meccanici differenti:
+              . In coerenza con la meta-analisi di{" "}
+              <em>McLaren et al. (2018)</em> e con gli studi sulle determinanti
+              accelerative e metaboliche della percezione dello sforzo (
+              <em>Gaudino et al., 2015</em>; <em>Bartlett et al., 2017</em>),
+              volume locomotore, alta velocità, densità accelerativa/decelerativa
+              e contatti pesano in modo fortemente eterogeneo sulla generazione
+              dell&apos;RPE del singolo atleta:
             </p>
             <ul className="space-y-2.5 pl-4 text-sm text-slate-700 sm:text-base">
               <li>
@@ -235,7 +306,10 @@ export function RpeIntraIndividualArticle({
               di squadra occorre sostituire la lettura del voto grezzo con la{" "}
               <strong>normalizzazione intra-individuale (Z-Score)</strong>{" "}
               calcolata sulla media (μ<sub>i</sub>) e deviazione standard (σ
-              <sub>i</sub>) storica dello specifico giocatore:
+              <sub>i</sub>) storica dello specifico giocatore — standard
+              metodologico essenziale per depurare il monitoraggio longitudinale
+              dalla varianza inter-soggettiva di ancoraggio della scala (
+              <em>Impellizzeri et al., 2019</em>):
             </p>
           </div>
 
@@ -293,6 +367,9 @@ export function RpeIntraIndividualArticle({
           </div>
         </section>
       </div>
+
+      {/* Academic Bibliography */}
+      <ResearchBibliography references={RPE_REFERENCES} />
 
       {/* Research -> Courses / Consulting Bridge */}
       <ResearchConsultingBridge />

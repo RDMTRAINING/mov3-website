@@ -45,8 +45,11 @@ export function Rugby7sPart4Article({ article }: Rugby7sPart4ArticleProps) {
               uno sforzo neuromuscolare massimale.
             </p>
             <p>
-              Per superare questa distorsione, lo studio adotta{" "}
-              <strong>soglie relative alla velocità iniziale</strong>:
+              Per superare questa distorsione — in linea con l&apos;approccio
+              metodologico sulle accelerazioni percentuali dipendenti dalla
+              velocità di avvio introdotto da{" "}
+              <em>Sonderegger, Tschopp &amp; Taube (2016)</em> — lo studio
+              adotta <strong>soglie relative alla velocità iniziale</strong>:
               classificando come intense le accelerazioni superiori al{" "}
               <strong>50% (&gt;50%)</strong> e come sub-massimali/estreme quelle
               superiori al <strong>75% (&gt;75%)</strong> della massima

@@ -4,6 +4,10 @@ import { ResearchSeriesIndex } from "./ResearchSeriesIndex";
 import { ResearchChapterNav } from "./ResearchChapterNav";
 import { ResearchAuthorFooter } from "./ResearchAuthorFooter";
 import {
+  ResearchBibliography,
+  RUGBY_7S_REFERENCES,
+} from "./ResearchBibliography";
+import {
   Chart101UnionVsSevensDistTime,
   Chart102UnionVsSevensActions,
   Chart103MpAndWorkRestGap,
@@ -49,8 +53,12 @@ export function Rugby7sPart10Article({ article }: Rugby7sPart10ArticleProps) {
               confronto diretto i dati dello studio RDM sul massimo campionato
               italiano a 15 con il modello del Rugby Sevens (su{" "}
               <strong>singolo match</strong>, <strong>1 giornata = 3 gare</strong>{" "}
-              e <strong>intero torneo su 2 giorni = 6 gare</strong>) è
-              essenziale per calibrare la transizione atletica.
+              e <strong>intero torneo su 2 giorni = 6 gare</strong>) — in linea
+              con i riferimenti internazionali sulle differenze di densità
+              locomotoria, costo metabolico al minuto e struttura delle
+              collisioni tra le due discipline (<em>Higham et al., 2012</em>;{" "}
+              <em>Suarez-Arrones et al., 2012</em>; <em>Ross et al., 2014</em>)
+              — è essenziale per calibrare la transizione atletica.
             </p>
             <p>
               Se una gara di Rugby a 15 copre in media{" "}
@@ -209,6 +217,11 @@ export function Rugby7sPart10Article({ article }: Rugby7sPart10ArticleProps) {
           </div>
         </section>
       </div>
+
+      <ResearchBibliography
+        title="Riferimenti Bibliografici della Monografia"
+        references={RUGBY_7S_REFERENCES}
+      />
 
       <ResearchChapterNav currentChapter={article.chapterNumber} />
       <ResearchAuthorFooter article={article} />

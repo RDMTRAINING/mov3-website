@@ -93,7 +93,12 @@ export function Rugby7sPart1Article({ article }: Rugby7sPart1ArticleProps) {
               estremamente rari. Il numero ridotto di giocatori in campo impone
               a ogni atleta l&apos;urgenza costante di rientrare immediatamente
               nel gioco, sia in fase di attacco sia in fase difensiva, senza
-              possibilità di estraniarsi dall&apos;azione.
+              possibilità di estraniarsi dall&apos;azione — confermando il
+              profilo intermittente ad altissima densità e le finestre critiche
+              (<em>Worst-Case Scenarios</em>) descritti nella letteratura
+              internazionale sul Sevens (<em>Higham et al., 2012</em>;{" "}
+              <em>Ross, Gill &amp; Cronin, 2014</em>;{" "}
+              <em>Furlan et al., 2015</em>).
             </p>
             <p>
               L&apos;analisi del <strong>Total Time</strong> (durata complessiva

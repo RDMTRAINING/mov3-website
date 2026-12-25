@@ -9,6 +9,10 @@ import {
   Database,
 } from "lucide-react";
 import { ResearchConsultingBridge } from "./ResearchConsultingBridge";
+import {
+  ResearchBibliography,
+  RUGBY_7S_REFERENCES,
+} from "./ResearchBibliography";
 import { Mov3Logo } from "@/components/ui/Mov3Logo";
 import type {
   ResearchArticleMeta,
@@ -232,6 +236,11 @@ export function ResearchCollectionHub({
             </Link>
           ))}
         </div>
+
+        <ResearchBibliography
+          title="Riferimenti Bibliografici della Monografia"
+          references={RUGBY_7S_REFERENCES}
+        />
 
         <ResearchConsultingBridge />
       </section>

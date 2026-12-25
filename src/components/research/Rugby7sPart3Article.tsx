@@ -44,12 +44,15 @@ export function Rugby7sPart3Article({ article }: Rugby7sPart3ArticleProps) {
             </p>
             <p>
               Il modello bioenergetico elaborato da{" "}
-              <strong>Pietro Enrico di Prampero (2011)</strong> permette di
-              stimare il costo energetico della corsa accelerata equiparandola a
-              una corsa in salita a pendenza equivalente. Considerando un costo
-              di circa <strong>3,6 J/(kg·m)</strong> su superficie piana compatta
-              — che sale a <strong>4,6 J/(kg·m)</strong> sul terreno erboso da
-              gioco — e moltiplicandolo per la velocità istantanea, si ottiene la{" "}
+              <strong>Pietro Enrico di Prampero (2005; 2011)</strong> — ed esteso
+              agli sport di squadra intermittenti da{" "}
+              <em>Osgnach et al. (2010)</em> — permette di stimare il costo
+              energetico della corsa accelerata in piano equiparandola
+              biomeccanicamente a una corsa a velocità costante in salita a
+              pendenza equivalente. Considerando un costo di circa{" "}
+              <strong>3,6 J/(kg·m)</strong> su superficie piana compatta — che
+              sale a <strong>4,6 J/(kg·m)</strong> sul terreno erboso da gioco —
+              e moltiplicandolo per la velocità istantanea, si ottiene la{" "}
               <strong>Potenza Metabolica (MP, espressa in W/kg)</strong>: un
               indicatore sintetico che integra velocità e accelerazione in
               un&apos;unica scala energetica.
