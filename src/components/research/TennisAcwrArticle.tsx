@@ -66,6 +66,13 @@ const ACWR_REFERENCES: BibliographyEntry[] = [
   },
   {
     authors:
+      "Windt, J., Ardern, C. L., Gabbett, T. J., Khan, K. M., Cook, C. E., Sporer, B. C., & Zumbo, B. D. (2018).",
+    title:
+      "Getting the most out of intensive longitudinal data: A methodological review of workload–injury studies.",
+    journal: "BMJ Open, 8(10), e022626.",
+  },
+  {
+    authors:
       "Myers, N. L., Aguilar, K. V., Mexicano, G., Farnsworth, J. L., Knudson, D., & Kibler, W. B. (2019).",
     title:
       "The acute:chronic workload ratio is associated with injury in junior tennis players.",
@@ -78,6 +85,13 @@ const ACWR_REFERENCES: BibliographyEntry[] = [
       "Acute:chronic workload ratio: Conceptual issues and fundamental pitfalls.",
     journal:
       "International Journal of Sports Physiology and Performance, 15(6), 907–913.",
+  },
+  {
+    authors:
+      "Benson, L. C., Stilling, C., Owoeye, O. B. A., & Emery, C. A. (2021).",
+    title:
+      "Evaluating methods for imputing missing data from longitudinal monitoring of athlete workload.",
+    journal: "Journal of Sports Science and Medicine, 20(2), 187–195.",
   },
   {
     authors:
@@ -205,6 +219,88 @@ export function TennisAcwrArticle({ paper }: TennisAcwrArticleProps) {
             della <strong>Base Cronica a 28 giorni</strong>.
           </p>
         </div>
+
+        {/* Highlighted Methodological Box: MOV3 Continuity Engine */}
+        <div className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-[#185CFF]">
+              BOX METODOLOGICO // MOV3 CONTINUITY ENGINE (ARCHITETTURA IBRIDA)
+            </p>
+            <span className="rounded-full border border-blue-200 bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold text-slate-700">
+              257 Sensore (58,4%) + 183 Ricostruite (41,6%)
+            </span>
+          </div>
+
+          <p className="text-sm leading-relaxed text-slate-700">
+            Sulle <strong>440 sessioni</strong> delle 85 settimane,{" "}
+            <strong>257 sessioni (58,4%)</strong> provengono da acquisizione
+            diretta del sensore IMU 3D e <strong>183 sessioni (41,6%)</strong> —
+            concentrate nei tornei Slam o nei doppi disputati senza corpetto in
+            gara — sono ricostruite tramite il{" "}
+            <strong>motore di continuità MOV3</strong> basato sulla durata
+            ufficiale moltiplicata per i coefficienti individuali stratificati
+            per tipologia di sessione (<em>Windt et al., 2018</em>;{" "}
+            <em>Benson et al., 2021</em>).
+          </p>
+
+          {/* Mini-Table: Zero-Filling Distortion vs MOV3 Continuity */}
+          <div className="overflow-x-auto rounded-xl border border-blue-200/80 bg-white">
+            <table className="w-full min-w-[440px] text-left text-xs">
+              <thead className="border-b border-slate-200 bg-slate-50 font-mono text-[10px] uppercase text-slate-500">
+                <tr>
+                  <th className="px-3.5 py-2.5">Finestra</th>
+                  <th className="px-3.5 py-2.5">Database Zero-Filling (Distorto)</th>
+                  <th className="px-3.5 py-2.5">MOV3 Continuity Engine (Reale)</th>
+                  <th className="px-3.5 py-2.5">Errore Evitato</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="px-3.5 py-2.5 font-mono font-bold text-slate-900">
+                    C1 (ATP 500)
+                  </td>
+                  <td className="px-3.5 py-2.5 font-mono text-rose-700">
+                    ACWR <strong>1,84</strong> (base 9.906 AU)
+                  </td>
+                  <td className="px-3.5 py-2.5 font-mono text-emerald-700">
+                    ACWR <strong>1,10</strong> (base 15.852 AU)
+                  </td>
+                  <td className="px-3.5 py-2.5 text-[11px]">
+                    Falso allarme rosso per sottostima della base cronica
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-3.5 py-2.5 font-mono font-bold text-slate-900">
+                    C3 (Finale Slam)
+                  </td>
+                  <td className="px-3.5 py-2.5 font-mono text-amber-700">
+                    ACWR <strong>0,42</strong> (senza match)
+                  </td>
+                  <td className="px-3.5 py-2.5 font-mono text-[#185CFF]">
+                    ACWR <strong>1,42</strong> (17,5 h di gara)
+                  </td>
+                  <td className="px-3.5 py-2.5 text-[11px]">
+                    Falso stato di de-allenamento in piena finale Slam
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-xs leading-relaxed text-slate-600">
+            <strong>Onestà metrologica:</strong> la divergenza sproporzionata tra{" "}
+            <code>ACWR DecHI</code> e <code>ACWR TL</code> è verificata{" "}
+            <strong>direttamente sui dati accelerometrici misurati</strong>{" "}
+            nelle finestre ad alta copertura sensore (<strong>C1</strong> [5/5
+            match reali], <strong>C2</strong> [6/8 match reali],{" "}
+            <strong>C5</strong> [3/5 match reali] e <strong>C6</strong> [3/5
+            match reali, dove è imputato tra i match chiave il breve ritiro da
+            40 min]), mentre nelle finestre Slam <strong>C3 e C4</strong> la
+            stima riflette fedelmente l&apos;accumulo volumetrico orario (
+            <code>17,5 h</code> e <code>12,2 h</code> di gara) scalato sui
+            profili individuali.
+          </p>
+        </div>
       </section>
 
       {/* SECTION 2 */}
@@ -329,7 +425,7 @@ export function TennisAcwrArticle({ paper }: TennisAcwrArticleProps) {
       {/* CONCLUSION ABSTRACT */}
       <ResearchConclusionAbstract
         brand="MOV3"
-        context="Monitoraggio longitudinale MOV3 Project S.r.l. lungo 85 settimane consecutive (440 sessioni IMU triassiali 3D, media settimanale 11.953 ± 4.494 AU) su un giocatore professionista del circuito ATP, con analisi comparata di 6 finestre competitive di picco (C1–C6)."
+        context="Monitoraggio longitudinale continuo MOV3 Project S.r.l. lungo 85 settimane consecutive (440 sessioni: 257 da sensore IMU 3D [58,4%] + 183 ricostruzioni stratificate via MOV3 Continuity Engine [41,6%]; media 11.953 ± 4.494 AU/sett) su un giocatore professionista del circuito ATP, con analisi comparata di 6 finestre competitive di picco (C1–C6)."
         findings={[
           {
             lead: 'Non è il carico assoluto a determinare il sovraccarico, ma lo "Scudo Cronico" che lo precede:',

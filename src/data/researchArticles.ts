@@ -440,9 +440,9 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     title:
       'ACWR e "Scudo Cronico" nel Tennis ATP: Perché 22.000 AU Possono Essere Sostenibili e 15.000 AU Portare al Sovraccarico',
     subtitle:
-      "Analisi longitudinale su 85 settimane e 440 sessioni IMU 3D nel circuito ATP: paradosso del calendario a eliminazione diretta, amplificazione delle decelerazioni intense e gestione del micro-tapering tra tornei vinti e Slam.",
+      "Analisi longitudinale continua su 85 settimane e 440 sessioni nel circuito ATP: architettura ibrida anti-missing data, amplificazione delle decelerazioni intense e gestione del micro-tapering tra titoli e Slam.",
     excerpt:
-      "Analisi longitudinale MOV3 su 85 settimane e 440 sessioni IMU 3D (6 finestre torneo ATP): come una base cronica ≥13.500 AU/sett protegge da picchi di 22.009 AU mentre l'erosione <10.500 AU innesca spike DecHI 1,80–1,94.",
+      "Analisi longitudinale MOV3 su 85 settimane e 440 sessioni (257 sensore IMU 3D + 183 ricostruzioni stratificate): come una base cronica ≥13.500 AU/sett protegge da picchi di 22.009 AU mentre l'erosione <10.500 AU innesca spike DecHI 1,80–1,94.",
     authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
     authorBrand: "MOV3",
     authorLogo: "/images/logo-circle.svg",
@@ -453,7 +453,7 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     publishedOnPlatformLabel:
       "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
     datasetSummary:
-      "Dataset proprietario MOV3 Project S.r.l. (2026): Caso Studio Longitudinale su Giocatore Professionista Circuito ATP — 440 sessioni IMU triassiali 3D lungo 85 settimane consecutive (81 attive, media 11.953 ± 4.494 AU/sett) e 6 finestre competitive di picco (C1–C6).",
+      "Dataset proprietario MOV3 Project S.r.l. (2026): Caso Studio Longitudinale su Giocatore Professionista Circuito ATP — 440 sessioni lungo 85 settimane consecutive (257 acquisite con sensore IMU 3D [58,4%] + 183 ricostruite via MOV3 Continuity Engine [41,6%]; 81 sett. attive, media 11.953 ± 4.494 AU/sett).",
     pills: [
       "440 Sessioni · 85 Settimane",
       "6 Finestre Torneo ATP",
