@@ -22,6 +22,7 @@ import { TennisMissingDataArticle } from "@/components/research/TennisMissingDat
 import { InternalLoadReviewArticle } from "@/components/research/InternalLoadReviewArticle";
 import { TennisSinglesVsDoublesArticle } from "@/components/research/TennisSinglesVsDoublesArticle";
 import { FencingFoilArticle } from "@/components/research/FencingFoilArticle";
+import { TennisBrakingMorphologyArticle } from "@/components/research/TennisBrakingMorphologyArticle";
 import { WellnessTriageArticle } from "@/components/research/WellnessTriageArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
@@ -149,6 +150,8 @@ export default async function AcademyResearchArticlePage({
             <TennisSinglesVsDoublesArticle paper={standalone} />
           ) : standalone.id === "rdm-scherma-fioretto-semg-2019" ? (
             <FencingFoilArticle paper={standalone} />
+          ) : standalone.id === "mov3-tennis-atp-morfologia-accelerazioni-frenate-2026" ? (
+            <TennisBrakingMorphologyArticle paper={standalone} />
           ) : standalone.id === "rdm-wellness-triage-sottoscale-2021" ? (
             <WellnessTriageArticle paper={standalone} />
           ) : (

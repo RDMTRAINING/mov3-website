@@ -565,6 +565,39 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     chartCount: 4,
   },
   {
+    id: "mov3-tennis-atp-morfologia-accelerazioni-frenate-2026",
+    slug: "tennis-atp-morfologia-accelerazioni-decelerazioni-punto-cieco-gps-imu",
+    brand: "MOV3",
+    categoryBadge: "TENNIS ATP // ACCELERAZIONI & BRAKING RFD",
+    formatLabel: "Ricerca MOV3",
+    badge: "RICERCA MOV3 // BIOMECHANICS LAB — 2026",
+    breadcrumbTitle: "Accelerazioni & Frenate nel Tennis ATP",
+    title:
+      'Accelerare in 5,4 Metri, Frenare in 2,1: Morfologia degli Impulsi, Profilo Forza-Velocità e "Punto Cieco" del GPS nel Tennis ATP',
+    subtitle:
+      "Analisi su 57 match ufficiali ATP con sensori integrati GPS e IMU 3D: perché il tracciamento lineare 2D perde circa due terzi degli sforzi esplosivi, l'asimmetria spazio-temporale tra spinta concentrica e arresto eccentrico (< -3,5 m/s²) e il dominio delle partenze sotto i 16 km/h.",
+    excerpt:
+      "Analisi su 57 match ufficiali ATP (solo sensore diretto): punto cieco GPS 2D del 66–67,8% rispetto all'IMU 3D, frenata estrema in 1,12 s / 2,14 m vs spinta in 2,34 s / 5,39 m e 92,75% del lavoro >50% Amax sotto i 16 km/h.",
+    authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
+    authorBrand: "MOV3",
+    authorLogo: "/images/logo-circle.svg",
+    authorRoleInMov3:
+      "Direzione Scientifica & Performance Lab — MOV3 Project S.r.l.",
+    originalYear: "2026",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
+    datasetSummary:
+      "Caso Studio Biomeccanico Longitudinale MOV3 Project S.r.l. (2026): Giocatore Top-10 Circuito ATP (Stagioni 2025–2026), 100% sessioni sensore reali (57 Match Singolare IMU 3D, 50 Match Outdoor GPS, confrontati con 40 Drills Base, 74 Practice Torneo, 52 Practice Set e 5 Doppi).",
+    pills: [
+      "57 Match Sensore ATP",
+      "1,12 s Frenata vs 2,34 s Spinta",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "15 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+  {
     id: "rdm-scherma-fioretto-semg-2019",
     slug: "scherma-fioretto-analisi-neuromuscolare-semg-assalto-vs-esercizi-a-secco",
     brand: "RDM",
