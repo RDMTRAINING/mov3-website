@@ -496,6 +496,39 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     chartCount: 4,
   },
   {
+    id: "mov3-carico-interno-vo2max-fc-hrv-review-2026",
+    slug: "carico-interno-limiti-fc-vo2max-hrv-wearable-tennis-sport-intermittenti",
+    brand: "MOV3",
+    categoryBadge: "FISIOLOGIA & MONITORING // CRITICAL REVIEW",
+    formatLabel: "Review Scientifica MOV3",
+    badge: "CRITICAL REVIEW MOV3 // FISIOLOGIA & MONITORING — 2026",
+    breadcrumbTitle: "Review Carico Interno: VO2max, FC & HRV",
+    title:
+      "I Falsi Miti del Carico Interno: Limiti Fisiologici di VO2max e Frequenza Cardiaca, e Verità Scientifica sull'HRV dei Wearable",
+    subtitle:
+      'Review critica della letteratura internazionale negli sport intermittenti e nel tennis: il "tetto" individuale del VO2max dopo 6–8 settimane di pre-season, il ritardo cinetico della FC e perché l\'HRV di anelli e bracciali fallisce senza continuità giornaliera e contesto neuromuscolare.',
+    excerpt:
+      "Critical Review MOV3 su 14 studi peer-reviewed: ereditarietà e tetto individuale del VO2max (6–8 sett.), inerzia cinetica della FC (τ ≈ 20–30 s) e requisito tassativo di continuità giornaliera per l'HRV PPG (r = −0,02 spot vs 7gg/60gg).",
+    authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
+    authorBrand: "MOV3",
+    authorLogo: "/images/logo-circle.svg",
+    authorRoleInMov3:
+      "Critical Review Scientifica MOV3 Project S.r.l. — Direzione Scientifica",
+    originalYear: "2026",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
+    datasetSummary:
+      "Critical Review Scientifica MOV3 Project S.r.l. — Direzione Scientifica (2026): sintesi critica di 14 studi peer-reviewed internazionali su VO2max, cinetica della Frequenza Cardiaca e HRV da wearable PPG nel tennis e negli sport intermittenti.",
+    pills: [
+      "Review Peer-Reviewed",
+      "VO2max · FC · HRV PPG",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "14 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+  {
     id: "rdm-rpe-intra-individuale-2021",
     slug: "rpe-carico-esterno-analisi-individuale-sport-di-squadra",
     categoryBadge: "SPORT DI SQUADRA // METODOLOGIA",

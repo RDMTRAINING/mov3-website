@@ -19,6 +19,7 @@ import { PushingMechanicsArticle } from "@/components/research/PushingMechanicsA
 import { TennisSurfacesArticle } from "@/components/research/TennisSurfacesArticle";
 import { TennisAcwrArticle } from "@/components/research/TennisAcwrArticle";
 import { TennisMissingDataArticle } from "@/components/research/TennisMissingDataArticle";
+import { InternalLoadReviewArticle } from "@/components/research/InternalLoadReviewArticle";
 import { WellnessTriageArticle } from "@/components/research/WellnessTriageArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
@@ -140,6 +141,8 @@ export default async function AcademyResearchArticlePage({
             <TennisAcwrArticle paper={standalone} />
           ) : standalone.id === "mov3-tennis-atp-missing-data-imputazione-2026" ? (
             <TennisMissingDataArticle paper={standalone} />
+          ) : standalone.id === "mov3-carico-interno-vo2max-fc-hrv-review-2026" ? (
+            <InternalLoadReviewArticle paper={standalone} />
           ) : standalone.id === "rdm-wellness-triage-sottoscale-2021" ? (
             <WellnessTriageArticle paper={standalone} />
           ) : (
