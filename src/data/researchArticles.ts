@@ -463,6 +463,39 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     chartCount: 4,
   },
   {
+    id: "mov3-tennis-atp-missing-data-imputazione-2026",
+    slug: "tennis-atp-missing-data-modello-imputazione-stratificato-acwr",
+    brand: "MOV3",
+    categoryBadge: "TENNIS ATP // DATA SCIENCE & CONTINUITY",
+    formatLabel: "Ricerca MOV3",
+    badge: "RICERCA MOV3 // DATA SCIENCE LAB — 2026",
+    breadcrumbTitle: "Missing Data & Continuità Telemetrica ATP",
+    title:
+      'Il Problema dei "Missing Data" nel Tennis ATP: Perché i Buchi di Telemetria Falsano l\'ACWR nel 55,5% dei Giorni (e Come Risolverli)',
+    subtitle:
+      "Validazione incrociata Leave-One-Out su 245 sessioni reali e 564 giorni nel circuito ATP: errore critico dello zero-filling (-45,4% sulla base cronica) e superiorità del modello di imputazione individualizzato stratificato per tipologia di seduta.",
+    excerpt:
+      "Validazione Leave-One-Out (n = 245) su 564 giorni ATP: lo zero-filling falsa l'ACWR nel 55,5% della stagione (-45,4% base cronica); il modello stratificato MOV3 raggiunge r = 0,952 (TL) e r = 0,943 (DecHI, bias match +0,1).",
+    authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
+    authorBrand: "MOV3",
+    authorLogo: "/images/logo-circle.svg",
+    authorRoleInMov3:
+      "Direzione Scientifica & Data Science Lab — MOV3 Project S.r.l.",
+    originalYear: "2026",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
+    datasetSummary:
+      "Caso Studio Metodologico MOV3 Project S.r.l. (2026): 440 sessioni ATP lungo 564 giorni di monitoraggio continuo (257 acquisizioni sensore IMU/GPS + 183 ricostruzioni longitudinali) e validazione Leave-One-Out su 245 sessioni misurate.",
+    pills: [
+      "564 Giorni · 245 Test LOO",
+      "r = 0,943 DecHI",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "13 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+  {
     id: "rdm-rpe-intra-individuale-2021",
     slug: "rpe-carico-esterno-analisi-individuale-sport-di-squadra",
     categoryBadge: "SPORT DI SQUADRA // METODOLOGIA",
