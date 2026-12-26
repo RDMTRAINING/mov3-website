@@ -529,6 +529,39 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     chartCount: 4,
   },
   {
+    id: "mov3-tennis-atp-singolare-vs-doppio-2026",
+    slug: "tennis-atp-confronto-biomeccanico-singolare-vs-doppio-gps-imu",
+    brand: "MOV3",
+    categoryBadge: "TENNIS ATP // SINGOLARE VS DOPPIO",
+    formatLabel: "Ricerca MOV3",
+    badge: "RICERCA MOV3 // PERFORMANCE LAB — 2026",
+    breadcrumbTitle: "Singolare vs Doppio nel Tennis ATP",
+    title:
+      "Singolare vs Doppio nel Tennis ATP: Confronto Intra-Individuale GPS & IMU 3D e Strategie di Gestione del Doppio Impegno",
+    subtitle:
+      "Analisi biomeccanica sullo stesso giocatore Top-10 ATP e confronto con la letteratura internazionale: crollo del costo metabolico (-64% HML) e degli urti >1,5 g (-50%), shift posturale in fascia Medium (+20%) e preservazione della specificità neuromuscolare.",
+    excerpt:
+      "Confronto within-subject (59 Singolari vs 5 Doppi 100% sensore, Mann-Whitney U): −50,1% TL% High >1,5 g (p = 0,0003), −64,2% HML, −56,3% DecHI, +19,8% fascia Medium e preservazione di Imbalance e salti.",
+    authorName: "MOV3 Project S.r.l. — Direzione Scientifica",
+    authorBrand: "MOV3",
+    authorLogo: "/images/logo-circle.svg",
+    authorRoleInMov3:
+      "Direzione Scientifica & Performance Lab — MOV3 Project S.r.l.",
+    originalYear: "2026",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Pubblicazione ufficiale MOV3 Project S.r.l. — MOV3 Academy",
+    datasetSummary:
+      "Disegno Intra-Soggetto MOV3 Project S.r.l. (2026): Giocatore Top-10 Circuito ATP monitorato con GPS + IMU 3D in 59 Match Ufficiali di Singolare vs sotto-campione esplorativo di 5 Match Ufficiali di Doppio (100% sensore diretto, zero dati imputati, Mann-Whitney U; quadro cronometrico biennale 129 singolari e 31 doppi).",
+    pills: [
+      "Within-Subject ATP",
+      "p = 0,0003 TL% High",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "14 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+  {
     id: "rdm-rpe-intra-individuale-2021",
     slug: "rpe-carico-esterno-analisi-individuale-sport-di-squadra",
     categoryBadge: "SPORT DI SQUADRA // METODOLOGIA",

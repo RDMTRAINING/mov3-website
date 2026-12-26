@@ -20,6 +20,7 @@ import { TennisSurfacesArticle } from "@/components/research/TennisSurfacesArtic
 import { TennisAcwrArticle } from "@/components/research/TennisAcwrArticle";
 import { TennisMissingDataArticle } from "@/components/research/TennisMissingDataArticle";
 import { InternalLoadReviewArticle } from "@/components/research/InternalLoadReviewArticle";
+import { TennisSinglesVsDoublesArticle } from "@/components/research/TennisSinglesVsDoublesArticle";
 import { WellnessTriageArticle } from "@/components/research/WellnessTriageArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
@@ -143,6 +144,8 @@ export default async function AcademyResearchArticlePage({
             <TennisMissingDataArticle paper={standalone} />
           ) : standalone.id === "mov3-carico-interno-vo2max-fc-hrv-review-2026" ? (
             <InternalLoadReviewArticle paper={standalone} />
+          ) : standalone.id === "mov3-tennis-atp-singolare-vs-doppio-2026" ? (
+            <TennisSinglesVsDoublesArticle paper={standalone} />
           ) : standalone.id === "rdm-wellness-triage-sottoscale-2021" ? (
             <WellnessTriageArticle paper={standalone} />
           ) : (
