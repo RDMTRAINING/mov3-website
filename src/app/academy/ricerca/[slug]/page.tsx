@@ -17,6 +17,7 @@ import { RpeIntraIndividualArticle } from "@/components/research/RpeIntraIndivid
 import { PlayerLoadVsAccArticle } from "@/components/research/PlayerLoadVsAccArticle";
 import { PushingMechanicsArticle } from "@/components/research/PushingMechanicsArticle";
 import { TennisSurfacesArticle } from "@/components/research/TennisSurfacesArticle";
+import { TennisAcwrArticle } from "@/components/research/TennisAcwrArticle";
 import { WellnessTriageArticle } from "@/components/research/WellnessTriageArticle";
 import { Rugby7sPart1Article } from "@/components/research/Rugby7sPart1Article";
 import { Rugby7sPart2Article } from "@/components/research/Rugby7sPart2Article";
@@ -134,6 +135,8 @@ export default async function AcademyResearchArticlePage({
             <PushingMechanicsArticle paper={standalone} />
           ) : standalone.id === "rdm-tennis-atp-superfici-2026" ? (
             <TennisSurfacesArticle paper={standalone} />
+          ) : standalone.id === "mov3-tennis-atp-acwr-scudo-cronico-2026" ? (
+            <TennisAcwrArticle paper={standalone} />
           ) : standalone.id === "rdm-wellness-triage-sottoscale-2021" ? (
             <WellnessTriageArticle paper={standalone} />
           ) : (
