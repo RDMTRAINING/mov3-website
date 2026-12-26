@@ -90,6 +90,7 @@ export interface ResearchArticleMeta {
   subtitle: string;
   excerpt: string;
   authorName: string;
+  cardAuthorLine?: string;
   authorBrand: string;
   authorLogo: string;
   authorRoleInMov3: string;
@@ -289,6 +290,7 @@ export interface ResearchCollection {
   subtitle: string;
   author: string;
   authorName: string;
+  cardAuthorLine?: string;
   authorBrand: string;
   authorLogo: string;
   authorRoleInMov3: string;
@@ -383,6 +385,7 @@ export interface StandaloneResearchArticle {
   subtitle: string;
   excerpt: string;
   authorName: string;
+  cardAuthorLine?: string;
   authorBrand: string;
   authorLogo: string;
   authorRoleInMov3: string;
@@ -556,6 +559,41 @@ export const standaloneResearchArticles: StandaloneResearchArticle[] = [
     pills: [
       "Within-Subject ATP",
       "p = 0,0003 TL% High",
+      "4 Grafici Interattivi",
+    ],
+    readTime: "14 min di lettura · 4 grafici interattivi",
+    chartCount: 4,
+  },
+  {
+    id: "rdm-scherma-fioretto-semg-2019",
+    slug: "scherma-fioretto-analisi-neuromuscolare-semg-assalto-vs-esercizi-a-secco",
+    brand: "RDM",
+    categoryBadge: "SCHERMA OLIMPICA // sEMG · PEDANA · GPS",
+    formatLabel: "Studio Sperimentale",
+    badge: "RICERCA RDM × FRASCATI SCHERMA // OSPITATA DA MOV3 — 2019",
+    breadcrumbTitle: "Fioretto: Assalto vs Esercizi a Secco",
+    title:
+      "Il Fioretto tra Pedana ed Esercizi a Secco: Perché l'Assenza del Fattore Cognitivo Cambia il Reclutamento Neuromuscolare",
+    subtitle:
+      "Analisi integrata sEMG a 6 canali, calibrazione potenza-EMG e pedana di forza nel fioretto d'élite: confronto biomeccanico tra assalto reale, affondi ed arretramenti a secco o con vincolo elastico e salti esplosivi classici.",
+    excerpt:
+      "Studio sperimentale su 41 assalti con sEMG indossabile a 6 canali, pedana di forza e calibrazione GPS-EMG (R² = 0,994): ribaltamento Posteriore/Anteriore tra pedana reale, lavoro a secco, elastici e CMJ orizzontale.",
+    authorName:
+      "Riccardo Di Maio, Roberto Colli, Luigi Lucarini, Simone Giella, Pierpaolo Polino, Giulio Rubini, Valentina Di Costanzo",
+    cardAuthorLine: "Di Maio R., Colli R., Rubini G. et al. (2019)",
+    authorBrand: "RDM · Frascati Scherma",
+    authorLogo: "/images/authors/logo-rdm.png",
+    authorRoleInMov3:
+      "In collaborazione con Frascati Scherma (2019) · Ospitato su MOV3 Academy",
+    originalYear: "2019",
+    hostedBy: "MOV3 Academy",
+    publishedOnPlatformLabel:
+      "Ospitato e reso disponibile nella libreria didattica MOV3 Academy",
+    datasetSummary:
+      "Studio sperimentale condotto in collaborazione con Frascati Scherma (2019): Fiorettista d'Élite Nazionale (guardia mancina: Arto Posteriore = Destro, Arto Anteriore = Sinistro) monitorata con sEMG indossabile a 6 canali (Q, H, G bilaterali), pedana di forza e calibrazione GPS–sEMG (41 assalti).",
+    pills: [
+      "41 Assalti · sEMG 6 Canali",
+      "R² = 0,994 Calibrazione",
       "4 Grafici Interattivi",
     ],
     readTime: "14 min di lettura · 4 grafici interattivi",

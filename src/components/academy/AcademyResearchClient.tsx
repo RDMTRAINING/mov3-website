@@ -84,7 +84,9 @@ export function AcademyResearchClient() {
                     : {
                         type: "rdm",
                         logoSrc: paper.authorLogo,
-                        authorLine: `${paper.authorName} (${paper.authorBrand}, ${paper.originalYear})`,
+                        authorLine:
+                          paper.cardAuthorLine ??
+                          `${paper.authorName} (${paper.authorBrand}, ${paper.originalYear})`,
                         hostedLine: `Ospitato su ${paper.hostedBy}`,
                       }
                 }
